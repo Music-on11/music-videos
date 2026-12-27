@@ -1,0 +1,760 @@
+[
+ {
+  "title": "Salt Air Radio",
+  "seed": 101,
+  "description": "First light on the coast road, piano up, coffee going cold in the cup holder.",
+  "tags": [
+   "piano house",
+   "sunrise",
+   "morning music"
+  ],
+  "music": {
+   "bpm": 121,
+   "key": 2,
+   "chords": [
+    3,
+    4,
+    5,
+    2
+   ],
+   "drums": "four",
+   "bass": "roll",
+   "keys": "piano",
+   "lead": "soft",
+   "range": 74,
+   "plan": [
+    [
+     "intro",
+     8
+    ],
+    [
+     "groove",
+     8
+    ],
+    [
+     "hook",
+     16
+    ],
+    [
+     "verse",
+     8
+    ],
+    [
+     "break",
+     8
+    ],
+    [
+     "build",
+     4
+    ],
+    [
+     "drop",
+     16
+    ],
+    [
+     "outro",
+     8
+    ]
+   ]
+  },
+  "look": {
+   "scene": "drive",
+   "times": [
+    "dawn",
+    "sunrise",
+    "morning"
+   ],
+   "sun": [
+    20,
+    240
+   ],
+   "car": "teal",
+   "vehicle": "car",
+   "roadside": "palms",
+   "viz": "rays"
+  }
+ },
+ {
+  "title": "Slow Tide",
+  "seed": 202,
+  "description": "A small boat, a big sunset and nowhere to be.",
+  "tags": [
+   "chill house",
+   "downtempo",
+   "relaxing music",
+   "sunset"
+  ],
+  "music": {
+   "bpm": 98,
+   "key": 5,
+   "chords": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "drums": "chill",
+   "bass": "long",
+   "keys": "rhodes",
+   "lead": "whistle",
+   "range": 74,
+   "plan": [
+    [
+     "intro",
+     4
+    ],
+    [
+     "groove",
+     8
+    ],
+    [
+     "hook",
+     16
+    ],
+    [
+     "break",
+     8
+    ],
+    [
+     "drop",
+     16
+    ],
+    [
+     "outro",
+     8
+    ]
+   ],
+   "room": 3.0,
+   "swing": 0.22,
+   "mix": {
+    "drum": 0.75
+   }
+  },
+  "look": {
+   "scene": "sail",
+   "times": [
+    "golden",
+    "sunset",
+    "dusk"
+   ],
+   "sun": [
+    235,
+    30
+   ],
+   "viz": "ring"
+  }
+ },
+ {
+  "title": "Midnight Pier",
+  "seed": 303,
+  "description": "City lights across the water and a warm engine.",
+  "tags": [
+   "deep house",
+   "night drive",
+   "late night music"
+  ],
+  "music": {
+   "bpm": 119,
+   "key": 9,
+   "chords": [
+    5,
+    5,
+    3,
+    1
+   ],
+   "drums": "four",
+   "bass": "dub",
+   "keys": "organ",
+   "lead": "bell",
+   "range": 73,
+   "plan": [
+    [
+     "intro",
+     8
+    ],
+    [
+     "groove",
+     8
+    ],
+    [
+     "hook",
+     16
+    ],
+    [
+     "verse",
+     8
+    ],
+    [
+     "break",
+     8
+    ],
+    [
+     "build",
+     4
+    ],
+    [
+     "drop",
+     16
+    ],
+    [
+     "outro",
+     8
+    ]
+   ],
+   "bright": 0.7,
+   "mix": {
+    "bass": 1.15
+   }
+  },
+  "look": {
+   "scene": "drive",
+   "times": [
+    "night",
+    "night",
+    "deepnight"
+   ],
+   "sun": [
+    235,
+    295
+   ],
+   "moon": true,
+   "car": "violet",
+   "vehicle": "car",
+   "roadside": "lamps",
+   "skyline": true,
+   "viz": "none"
+  }
+ },
+ {
+  "title": "Coral Avenue",
+  "seed": 404,
+  "description": "Pink skies, striped umbrellas and a marimba that won't sit still.",
+  "tags": [
+   "tropical house",
+   "summer music",
+   "beach music"
+  ],
+  "music": {
+   "bpm": 110,
+   "key": 7,
+   "chords": [
+    0,
+    4,
+    5,
+    3
+   ],
+   "drums": "tropical",
+   "bass": "off",
+   "keys": "pluck",
+   "lead": "marimba",
+   "range": 79,
+   "plan": [
+    [
+     "intro",
+     4
+    ],
+    [
+     "groove",
+     8
+    ],
+    [
+     "verse",
+     8
+    ],
+    [
+     "hook",
+     16
+    ],
+    [
+     "break",
+     8
+    ],
+    [
+     "build",
+     4
+    ],
+    [
+     "drop",
+     16
+    ],
+    [
+     "outro",
+     8
+    ]
+   ],
+   "swing": 0.16
+  },
+  "look": {
+   "scene": "drive",
+   "times": [
+    "pink",
+    "pink",
+    "sunset"
+   ],
+   "sun": [
+    235,
+    120
+   ],
+   "mirror": true,
+   "car": "mint",
+   "vehicle": "van",
+   "roadside": "umbrellas",
+   "viz": "ring"
+  }
+ },
+ {
+  "title": "Windows Down",
+  "seed": 505,
+  "description": "Midday, no clouds worth mentioning, volume to the right.",
+  "tags": [
+   "funky house",
+   "disco house",
+   "feel good music"
+  ],
+  "music": {
+   "bpm": 123,
+   "key": 4,
+   "chords": [
+    1,
+    4,
+    0,
+    5
+   ],
+   "drums": "four",
+   "bass": "disco",
+   "keys": "piano",
+   "lead": "saw",
+   "range": 74,
+   "plan": [
+    [
+     "intro",
+     8
+    ],
+    [
+     "groove",
+     8
+    ],
+    [
+     "hook",
+     16
+    ],
+    [
+     "verse",
+     8
+    ],
+    [
+     "break",
+     8
+    ],
+    [
+     "build",
+     4
+    ],
+    [
+     "drop",
+     16
+    ],
+    [
+     "outro",
+     8
+    ]
+   ],
+   "mix": {
+    "lead": 0.85
+   }
+  },
+  "look": {
+   "scene": "drive",
+   "times": [
+    "midday",
+    "midday",
+    "golden"
+   ],
+   "sun": [
+    240,
+    205
+   ],
+   "car": "yellow",
+   "vehicle": "car",
+   "roadside": "palms",
+   "viz": "rays"
+  }
+ },
+ {
+  "title": "Harbour Lights",
+  "seed": 606,
+  "description": "Drifting past the harbour after dark while the city keeps the beat.",
+  "tags": [
+   "deep house",
+   "city lights",
+   "night music"
+  ],
+  "music": {
+   "bpm": 115,
+   "key": 0,
+   "chords": [
+    5,
+    3,
+    0,
+    4
+   ],
+   "drums": "broken",
+   "bass": "dub",
+   "keys": "rhodes",
+   "lead": "bell",
+   "range": 76,
+   "plan": [
+    [
+     "intro",
+     4
+    ],
+    [
+     "groove",
+     8
+    ],
+    [
+     "verse",
+     8
+    ],
+    [
+     "hook",
+     16
+    ],
+    [
+     "break",
+     8
+    ],
+    [
+     "build",
+     4
+    ],
+    [
+     "drop",
+     16
+    ],
+    [
+     "outro",
+     8
+    ]
+   ],
+   "room": 2.8,
+   "bright": 0.8
+  },
+  "look": {
+   "scene": "sail",
+   "times": [
+    "dusk",
+    "night",
+    "night"
+   ],
+   "sun": [
+    230,
+    290
+   ],
+   "moon": true,
+   "skyline": true,
+   "viz": "none"
+  }
+ },
+ {
+  "title": "First Swim",
+  "seed": 707,
+  "description": "Cold water, warm light, the whole day still ahead.",
+  "tags": [
+   "morning music",
+   "chill house",
+   "uplifting"
+  ],
+  "music": {
+   "bpm": 106,
+   "key": 9,
+   "chords": [
+    0,
+    3,
+    5,
+    4
+   ],
+   "drums": "tropical",
+   "bass": "long",
+   "keys": "pluck",
+   "lead": "bell",
+   "range": 76,
+   "plan": [
+    [
+     "intro",
+     4
+    ],
+    [
+     "groove",
+     8
+    ],
+    [
+     "hook",
+     16
+    ],
+    [
+     "break",
+     8
+    ],
+    [
+     "drop",
+     16
+    ],
+    [
+     "outro",
+     8
+    ]
+   ],
+   "swing": 0.14
+  },
+  "look": {
+   "scene": "sail",
+   "times": [
+    "sunrise",
+    "morning",
+    "midday"
+   ],
+   "sun": [
+    60,
+    240
+   ],
+   "mirror": true,
+   "viz": "rays"
+  }
+ },
+ {
+  "title": "Pine Coast",
+  "seed": 808,
+  "description": "Up north the trees come right down to the sand.",
+  "tags": [
+   "melodic house",
+   "road trip music",
+   "driving music"
+  ],
+  "music": {
+   "bpm": 122,
+   "key": 10,
+   "chords": [
+    5,
+    2,
+    3,
+    4
+   ],
+   "drums": "four",
+   "bass": "roll",
+   "keys": "pluck",
+   "lead": "soft",
+   "range": 77,
+   "plan": [
+    [
+     "intro",
+     8
+    ],
+    [
+     "groove",
+     8
+    ],
+    [
+     "hook",
+     16
+    ],
+    [
+     "verse",
+     8
+    ],
+    [
+     "break",
+     8
+    ],
+    [
+     "build",
+     4
+    ],
+    [
+     "drop",
+     16
+    ],
+    [
+     "outro",
+     8
+    ]
+   ],
+   "room": 2.6
+  },
+  "look": {
+   "scene": "drive",
+   "times": [
+    "morning",
+    "golden",
+    "sunset"
+   ],
+   "sun": [
+    238,
+    80
+   ],
+   "mirror": true,
+   "car": "cream",
+   "vehicle": "van",
+   "roadside": "pines",
+   "viz": "rays"
+  }
+ },
+ {
+  "title": "Blue Hour Drive",
+  "seed": 909,
+  "description": "That twenty minutes when the sky goes electric and nobody talks.",
+  "tags": [
+   "melodic house",
+   "night drive",
+   "synth"
+  ],
+  "music": {
+   "bpm": 124,
+   "key": 3,
+   "chords": [
+    3,
+    5,
+    4,
+    2
+   ],
+   "drums": "four",
+   "bass": "off",
+   "keys": "organ",
+   "lead": "saw",
+   "range": 75,
+   "plan": [
+    [
+     "intro",
+     8
+    ],
+    [
+     "groove",
+     8
+    ],
+    [
+     "hook",
+     16
+    ],
+    [
+     "verse",
+     8
+    ],
+    [
+     "break",
+     8
+    ],
+    [
+     "build",
+     4
+    ],
+    [
+     "drop",
+     16
+    ],
+    [
+     "outro",
+     8
+    ]
+   ],
+   "bright": 1.1,
+   "mix": {
+    "lead": 0.85
+   }
+  },
+  "look": {
+   "scene": "drive",
+   "times": [
+    "dusk",
+    "bluehour",
+    "night"
+   ],
+   "sun": [
+    90,
+    290
+   ],
+   "moon": true,
+   "car": "coral",
+   "vehicle": "car",
+   "roadside": "palms",
+   "viz": "ring"
+  }
+ },
+ {
+  "title": "Last Light on the Bay",
+  "seed": 1010,
+  "description": "One more lap of the bay before the sun goes.",
+  "tags": [
+   "sunset music",
+   "beach house",
+   "summer house"
+  ],
+  "music": {
+   "bpm": 117,
+   "key": 6,
+   "chords": [
+    1,
+    2,
+    3,
+    0
+   ],
+   "drums": "broken",
+   "bass": "roll",
+   "keys": "rhodes",
+   "lead": "whistle",
+   "range": 78,
+   "plan": [
+    [
+     "intro",
+     4
+    ],
+    [
+     "groove",
+     8
+    ],
+    [
+     "verse",
+     8
+    ],
+    [
+     "hook",
+     16
+    ],
+    [
+     "break",
+     8
+    ],
+    [
+     "build",
+     4
+    ],
+    [
+     "drop",
+     16
+    ],
+    [
+     "outro",
+     8
+    ]
+   ],
+   "swing": 0.18
+  },
+  "look": {
+   "scene": "drive",
+   "times": [
+    "sunset",
+    "ember",
+    "dusk"
+   ],
+   "sun": [
+    190,
+    6
+   ],
+   "mirror": true,
+   "car": "navy",
+   "vehicle": "van",
+   "roadside": "palms",
+   "skyline": true,
+   "viz": "rays"
+  }
+ }
+]
