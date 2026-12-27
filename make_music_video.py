@@ -634,22 +634,30 @@ class Scene:
             field = np.minimum(X, 12) + 3.5 - np.abs(field % 7 - 3.5)
             mx = np.clip((field + 16) * 32 - 0.5, 0, 1022).astype(np.float32)
             my = np.repeat((((self.z + dist) % TEX_LEN) * 64)[:, None], W, 1).astype(np.float32)
-            near = cv2.remap(self.tex, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP).astype(np.float32)
-            far = cv2.remap(self.tex_far, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP).astype(np.float32)
-            ground = (near + (far - near) * self.far_mix) * light
+            # the sharp texture is only seen close up, the soft one only far away
+            n0, f1 = int(np.argmax(self.far_mix[:, 0, 0] < 1)), int(np.argmax(self.far_mix[:, 0, 0] <= 0))
+            ground = np.empty((H - HY, W, 3), np.float32)
+            near = cv2.remap(self.tex, mx[n0:], my[n0:], cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP).astype(np.float32)
+            far = cv2.remap(self.tex_far, mx[:f1], my[:f1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP).astype(np.float32)
+            ground[:n0] = far[:n0]
+            ground[f1:] = near[f1 - n0:]
+            ground[n0:f1] = near[:f1 - n0] + (far[n0:f1] - near[:f1 - n0]) * self.far_mix[n0:f1]
+            ground *= light
             ground += (low * 0.92 - ground) * (self.haze * 0.8)
 
         # --- sea with sun glitter
-        g1 = cv2.remap(self.noise, ((self.sea_u + t * 5) % 512).astype(np.float32),
-                       (self.sea_v + t * 15) % 512, cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
-        g2 = cv2.remap(self.noise, ((self.sea_u * 1.3 - t * 7 + 200) % 512).astype(np.float32),
-                       (self.sea_v * 1.2 + t * 9 + 90) % 512, cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
+        sw = W if self.sail else min(W, int(W / 2 + max(curve, 0) + 60))      # columns the water can reach
+        g1 = cv2.remap(self.noise, ((self.sea_u[:, :sw] + t * 5) % 512).astype(np.float32),
+                       (self.sea_v[:, :sw] + t * 15) % 512, cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
+        g2 = cv2.remap(self.noise, ((self.sea_u[:, :sw] * 1.3 - t * 7 + 200) % 512).astype(np.float32),
+                       (self.sea_v[:, :sw] * 1.2 + t * 9 + 90) % 512, cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
         wave = g1 + g2
+        column = self.column[:, :sw]
         deep = self.tone("sea", p)
         far_a = np.exp(-self.dy / 95)[:, None, None]
         sea = deep * (1 - far_a * 0.62) + low * far_a * 0.62
         sea = sea + wave[..., None] * 9
-        glint = np.clip((wave - 0.75 + self.column * (1.15 + 0.35 * kick)) * 1.5, 0, 1) * (0.10 + 0.90 * self.column)
+        glint = np.clip((wave - 0.75 + column * (1.15 + 0.35 * kick)) * 1.5, 0, 1) * (0.10 + 0.90 * column)
         sea = sea + (sunc - sea) * glint[..., None]
 
         # --- what stands on the horizon shimmers in the water
@@ -657,7 +665,7 @@ class Scene:
             deep_px = 190
             mirror_y = np.clip(HY - 2 - (self.dy[:deep_px] * 1.5 + g1[:deep_px, 0] * 0), 0, HY - 1)
             wob = g1[:deep_px] * (1 + self.dy[:deep_px, None] * 0.09)
-            glass = cv2.remap(sky, (self.x[None] + wob).astype(np.float32),
+            glass = cv2.remap(sky, (self.x[None, :sw] + wob).astype(np.float32),
                               (mirror_y[:, None] + wob).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
             fade_in = 0.42 * (1 - self.dy[:deep_px, None, None] / deep_px)
             sea[:deep_px] += (glass - sea[:deep_px]) * fade_in
@@ -669,14 +677,17 @@ class Scene:
             roll = math.sin(beats * 2 * math.pi / 8)
             along = (self.z + dist)[:, None]
             shore = -11.2 + 0.55 * roll + 0.35 * np.sin(along * 0.31) + 0.18 * np.sin(along * 0.83 + 1)
+            full, X = ground, X[:, :sw + 260]
+            ground = full[:, :sw + 260]
             d = X - shore
             soft = 1 / np.maximum(self.unit[:, None] * 1.5, 0.05)
             wet = np.clip(1 - (d - 0.2) / 1.5, 0, 1)[..., None] * 0.40
             ground += (deep * 0.5 + low * 0.3 - ground) * wet
             water = np.clip(-d * soft + 0.5, 0, 1)[..., None]
-            ground += (sea - ground) * water
-            foam = np.exp(-((d + 0.10) / 0.20) ** 2) + 0.55 * np.exp(-((d + 1.35 + 0.4 * roll) / 0.16) ** 2) * (g1 > -0.3)
+            ground[:, :sw] += (sea - ground[:, :sw]) * water[:, :sw]
+            foam = np.exp(-((d + 0.10) / 0.20) ** 2) + 0.55 * np.exp(-((d + 1.35 + 0.4 * roll) / 0.16) ** 2) * np.pad(g1 > -0.3, ((0, 0), (0, X.shape[1] - sw)))
             ground += (np.array([255, 248, 240], np.float32) * (0.35 + 0.65 * light) - ground) * np.clip(foam * 0.85, 0, 1)[..., None]
+        ground = ground if self.sail else full
         frame[HY:] = np.clip(ground + self.dither[HY:], 0, 255).astype(np.uint8)
 
         # --- palms, furthest first; the car sits among them by depth
