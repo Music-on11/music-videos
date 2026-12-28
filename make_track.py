@@ -35,6 +35,8 @@ BEATS = {
     "garage": dict(kicks=(0, 10), snares=(4, 12), rims=(7, 15), hats=(2, 3, 6, 9, 11, 14), shaker=.8, congas=0),
     "phonk": dict(kicks=(0, 4, 8, 12), snares=(4, 12), rims=(), hats=(0, 2, 4, 6, 8, 10, 12, 13, 14), shaker=0, congas=0),
     "techno": dict(kicks=(0, 4, 8, 12), snares=(4, 12), rims=(7, 10), hats=(2, 6, 10, 14), shaker=.8, congas=0),
+    "lofi": dict(kicks=(0, 7, 10), snares=(4, 12), rims=(), hats=(0, 2, 4, 6, 8, 10, 12, 14), shaker=0, congas=0),
+    "organic": dict(kicks=(0, 4, 8, 12), snares=(), rims=(3, 7, 11, 14), hats=(2, 6, 10, 14), shaker=1.3, congas=7),
     "dembow": dict(kicks=(0, 4, 8, 12), snares=(3, 6, 11, 14), rims=(), hats=(2, 6, 10, 14), shaker=.7, congas=3),
 }
 
@@ -255,11 +257,11 @@ def make(style, seed):
                 add("drum", kick, at, .55)
                 i = int(at * SR)
                 n = int(b * SR)
-                duck[i:i + n] = np.minimum(duck[i:i + n], 1 - .72 * np.exp(-np.arange(min(n, N - i)) / SR * 8.5))
+                duck[i:i + n] = np.minimum(duck[i:i + n], 1 - style.get("pump", .72) * np.exp(-np.arange(min(n, N - i)) / SR * 8.5))
             if beat:
                 full = name != "intro" and bar < bars - 2
                 for k in beat["snares"] if full else ():
-                    add("drum", clap * (.8 if style["drums"] == "dembow" else 1), t0 + step(k), .30)
+                    add("drum", clap * (.8 if style["drums"] == "dembow" else 1) if style["drums"] != "lofi" else rim * .9 + filt(clap, 2600)[:len(rim)] * .8, t0 + step(k), .30)
                 for k in beat["rims"] if full else ():
                     add("drum", rim, t0 + step(k), .34, .3)
                 for k in beat["hats"] if full or name == "intro" and run >= 2 else ():
@@ -323,7 +325,7 @@ def make(style, seed):
                 f = hz(m)
                 add("arp", edge(np.sin(2 * np.pi * f * t + 1.1 * np.exp(-t * 18) * np.sin(4 * np.pi * f * t)) * np.exp(-t * 11)),
                     t0 + step(k), .05, .6 * np.sin(k * 1.1))
-        if E["lead"] and run % 4 == 0:
+        if E["lead"] and run % 4 == 0 and not style.get("no_lead"):
             for p, m, d in (mel_a if (run // 4) % 2 == 0 else mel_b):
                 add("lead", lead(m, d), t0 + p * b, .12 * E["lead"], -.08)
                 if name == "drop":
@@ -339,7 +341,7 @@ def make(style, seed):
                 rise = sum(filt(up, [f, f * 1.8], "band") * np.exp(-((r / r[-1] - u) / .16) ** 2)
                            for u, f in zip(np.linspace(0, 1, 8), np.geomspace(500, 9000, 8)))
                 add("fx", edge(rise * (r / r[-1]) ** 1.5, .01, .02), t0, .16)
-        if bar and run == 0 and name not in ("build",):
+        if bar and run == 0 and name not in ("build",) and not style.get("calm"):
             n = int(2.6 * SR)
             add("fx", filt(rng.standard_normal((n, 2)), 5000, "high") * np.exp(-tt(2.6)[:n] * 1.9)[:, None], t0, .09)
 
@@ -373,6 +375,13 @@ def make(style, seed):
     D = duck[:, None]
     mix = (bus["drum"] + bus["bass"] * (.25 + .75 * D) + (filt(bus["pad"], 160, "high") + wet) * (.35 + .65 * D)
            + (keys_ + lead_) * (.6 + .4 * D) + bus["fx"])
+    if style.get("tone"):                                     # a worn, warm top end
+        mix = filt(mix, style["tone"])
+    if style.get("crackle"):
+        dust = np.zeros((N, 2))
+        at = rng.integers(0, N, int(N / SR * 9))
+        dust[at, rng.integers(0, 2, len(at))] = rng.exponential(1, len(at))
+        mix = mix + (filt(dust, [900, 7000], "band", 1) * .16 + filt(rng.standard_normal((N, 2)), [500, 5000], "band", 1) * .0022) * style["crackle"]
     mix = filt(mix, 28, "high")
     mix /= np.percentile(abs(mix), 99.85)
     mix = np.tanh(mix * .95)
