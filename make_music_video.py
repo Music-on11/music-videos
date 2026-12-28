@@ -1172,7 +1172,7 @@ def details(title, artist, bpm, entry=None):
         "house music", "beach house", "summer house", "driving music", "instrumental", "visualizer"]
     tags = list(dict.fromkeys(entry.get("tags", []) + tags + ([artist] if artist else [])))
     hashes = " ".join("#" + t.replace(" ", "") for t in tags[:3])
-    return dict(title=f"{name} (Official Visualizer)", tags=tags,
+    return dict(title=entry.get("youtube_title") or f"{name} (Official Visualizer)", tags=tags,
                 description=f"{name}\n\n{line}\n\nTempo: about {bpm:.0f} BPM\n\n{hashes} #visualizer")
 
 

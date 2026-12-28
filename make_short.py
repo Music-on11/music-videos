@@ -109,6 +109,12 @@ def main():
     for song in a.songs:
         entry = catalog[song.stem]
         final = a.out / f"{song.stem}.mp4"
+        h = HOOKS[entry["title"]]
+        tags = entry["tags"][:3] + ["instrumental"]
+        (a.out / f"{song.stem}.json").write_text(json.dumps(dict(
+            title=f"{h['hook']} | {h['genre']} #shorts", tags=tags,
+            description=f"Song: {entry['title']}. Full version on the channel.\n\n"
+                        + " ".join("#" + t.replace(" ", "") for t in tags[:2]) + " #shorts"), indent=1), encoding="utf-8")
         if final.exists():
             continue
         info, start, length = prepare(song, entry)

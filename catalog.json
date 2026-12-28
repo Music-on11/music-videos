@@ -72,7 +72,8 @@
    "vehicle": "car",
    "roadside": "palms",
    "viz": "rays"
-  }
+  },
+  "youtube_title": "Sunrise Drive to Start Your Day | Piano House (Salt Air Radio)"
  },
  {
   "title": "Slow Tide",
@@ -142,7 +143,8 @@
     30
    ],
    "viz": "ring"
-  }
+  },
+  "youtube_title": "Sailing Into the Sunset | Chill House (Slow Tide)"
  },
  {
   "title": "Midnight Pier",
@@ -223,7 +225,8 @@
    "roadside": "lamps",
    "skyline": true,
    "viz": "none"
-  }
+  },
+  "youtube_title": "Driving Past the City at Midnight | Deep House (Midnight Pier)"
  },
  {
   "title": "Coral Avenue",
@@ -300,7 +303,8 @@
    "vehicle": "van",
    "roadside": "umbrellas",
    "viz": "ring"
-  }
+  },
+  "youtube_title": "Pink Sky Beach Drive | Tropical House (Coral Avenue)"
  },
  {
   "title": "Windows Down",
@@ -378,7 +382,8 @@
    "vehicle": "car",
    "roadside": "palms",
    "viz": "rays"
-  }
+  },
+  "youtube_title": "Windows Down, Volume Up | Funky Summer House (Windows Down)"
  },
  {
   "title": "Harbour Lights",
@@ -454,7 +459,8 @@
    "moon": true,
    "skyline": true,
    "viz": "none"
-  }
+  },
+  "youtube_title": "Moonlight on the Water | Late Night Deep House (Harbour Lights)"
  },
  {
   "title": "First Swim",
@@ -520,7 +526,8 @@
    ],
    "mirror": true,
    "viz": "rays"
-  }
+  },
+  "youtube_title": "Calm Morning at Sea | Uplifting Chill House (First Swim)"
  },
  {
   "title": "Pine Coast",
@@ -597,7 +604,8 @@
    "vehicle": "van",
    "roadside": "pines",
    "viz": "rays"
-  }
+  },
+  "youtube_title": "Road Trip Through the Pines | Melodic House (Pine Coast)"
  },
  {
   "title": "Blue Hour Drive",
@@ -677,7 +685,8 @@
    "vehicle": "car",
    "roadside": "palms",
    "viz": "ring"
-  }
+  },
+  "youtube_title": "Driving Until the Stars Come Out | Melodic House (Blue Hour Drive)"
  },
  {
   "title": "Last Light on the Bay",
@@ -755,7 +764,8 @@
    "roadside": "palms",
    "skyline": true,
    "viz": "rays"
-  }
+  },
+  "youtube_title": "One Last Drive Before Sunset | Laid-Back House (Last Light on the Bay)"
  },
  {
   "title": "Red Dust Road",
@@ -837,7 +847,8 @@
    "vehicle": "van",
    "roadside": "acacias",
    "viz": "rays"
-  }
+  },
+  "youtube_title": "Driving Across the Savanna | Afro House (Red Dust Road)"
  },
  {
   "title": "Slow Burn Sunday",
@@ -923,7 +934,8 @@
    "extra": "lamps",
    "skyline": true,
    "viz": "ring"
-  }
+  },
+  "youtube_title": "Sunday Evening City Drive | Amapiano (Slow Burn Sunday)"
  },
  {
   "title": "Rain on the Ring Road",
@@ -1015,7 +1027,8 @@
    "extra": "lamps",
    "skyline": true,
    "viz": "none"
-  }
+  },
+  "youtube_title": "Late Night Drive in the Rain | UK Garage (Rain on the Ring Road)"
  },
  {
   "title": "Redline After Dark",
@@ -1108,7 +1121,8 @@
    "roadside": "blocks",
    "skyline": true,
    "viz": "rays"
-  }
+  },
+  "youtube_title": "Empty City, Red Sky | Drift Phonk (Redline After Dark)"
  },
  {
   "title": "Desert Signal",
@@ -1197,7 +1211,8 @@
    "board": false,
    "roadside": "cacti",
    "viz": "ring"
-  }
+  },
+  "youtube_title": "Alone on a Desert Road at Night | Melodic Techno (Desert Signal)"
  },
  {
   "title": "Calle del Sol",
@@ -1271,7 +1286,8 @@
    "roadside": "palms",
    "skyline": true,
    "viz": "rays"
-  }
+  },
+  "youtube_title": "Summer Drive With the Roof Down | Reggaeton Instrumental (Calle del Sol)"
  },
  {
   "title": "Coast Road",
@@ -1333,6 +1349,7 @@
    "vehicle": "car",
    "roadside": "palms",
    "viz": "rays"
-  }
+  },
+  "youtube_title": "Sunset Drive by the Sea | Beach House (Coast Road)"
  }
 ]
