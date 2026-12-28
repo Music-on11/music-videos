@@ -72,6 +72,7 @@ def main():
     ap.add_argument("--line", default="")
     ap.add_argument("--crf", default="24")
     ap.add_argument("--maxrate", type=int, default=3200, help="kb/s")
+    ap.add_argument("--small", action="store_true", help="720p HEVC, under 400 MB an hour")
     ap.add_argument("--zoom", default="", help='clips to enlarge past black bars, as "name:1.2,name:1.2"')
     ap.add_argument("--seconds", type=float, help="stop early, for a test")
     a = ap.parse_args()
@@ -90,6 +91,9 @@ def main():
             marks.append((int(m) * 60 + int(sec), name))
     enc = ["-c:v", "libx264", "-preset", "veryfast", "-crf", a.crf, "-maxrate", f"{a.maxrate}k", "-bufsize", f"{a.maxrate * 2}k", "-bf", "0", "-g", "90",
            "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-video_track_timescale", "15360"]
+    if a.small:
+        enc = ["-c:v", "libx265", "-preset", "fast", "-tag:v", "hvc1", "-crf", "26", "-g", "90", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709",
+               "-color_trc", "bt709", "-video_track_timescale", "15360", "-x265-params", "log-level=error:bframes=0:vbv-maxrate=750:vbv-bufsize=1000:open-gop=0"]
     with tempfile.TemporaryDirectory(dir=a.out) as tmp:
         tmp = Path(tmp)
         cache = a.out / ".clips"
@@ -181,6 +185,8 @@ def main():
             if start + n > frames - 4 * FPS:
                 late = 10 + (frames - 4 * FPS - start) / FPS     # shifted by 10 s, because this fade can begin in an earlier piece
                 tail.insert(0, f"setpts=PTS+10/TB,fade=t=out:st={late:.4f}:d=4,setpts=PTS-10/TB")
+            if a.small:
+                tail.append("scale=1280:720:flags=lanczos,hqdn3d=1:0.7:2:2")
             graph.append(f"[{cur}]{','.join(tail)}[out]")
             run([*inputs, "-filter_complex", ";".join(graph), "-map", "[out]", "-frames:v", n, "-r", FPS, *enc, f])
             if plain:
@@ -190,7 +196,7 @@ def main():
                 print(f"  {start / FPS / 60:.0f} of {total / 60:.0f} minutes", flush=True)
         (tmp / "list.txt").write_text("".join(f"file '{p.name}'\n" for p in names))
         final = a.out / f"{mv.slug(a.title)}.mp4"
-        run(["-f", "concat", "-i", tmp / "list.txt", "-i", a.music, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k",
+        run(["-f", "concat", "-i", tmp / "list.txt", "-i", a.music, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k" if a.small else "256k",
              "-t", f"{total:.3f}", "-movflags", "+faststart", tmp / "done.mp4"])
         (tmp / "done.mp4").replace(final)
     chapters = "\n".join(f"{t // 60}:{t % 60:02d} {n}" for t, n in marks if t < total)
