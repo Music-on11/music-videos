@@ -1,0 +1,7 @@
+{"note": "Original songs drafted on Suno's free plan on 28 Dec 2026. Free versions can't be used on the channel: make each again on a paid plan and download it through Suno.",
+"songs": [
+{"title": "Stay for One More", "mix": "beach", "keep": "e632c7de-486d-4743-a32e-39796bdfef8f", "fix": "say 'no clipping'; version 1 lost the last word"},
+{"title": "Left My Watch in the Water", "mix": "beach", "keep": "b5000f24-9e8d-4cd1-b423-28c4b3a346be", "fix": "verse 2 words blurred: ask for clear diction, vocals forward"},
+{"title": "Leave the Kitchen Light On", "mix": "drive", "keep": "e36abc75-88ed-43d7-abdb-59907084f3f4", "fix": "came out at 127 BPM, not 122: needs time-stretching or its own place in the set"},
+{"title": "Last Taxi", "mix": "night", "keep": "f870601e-3900-49c0-968c-d6230e1184c3", "fix": "none; 40 s outro is good for mixing"},
+{"title": "Say It Slower", "mix": "night", "keep": "1aee1e72-ef18-4cc9-bc4e-93ab6679727d", "fix": "none; version 2 lost the last word"}]}

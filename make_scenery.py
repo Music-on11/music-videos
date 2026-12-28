@@ -73,6 +73,8 @@ def main():
     ap.add_argument("--crf", default="24")
     ap.add_argument("--maxrate", type=int, default=3200, help="kb/s")
     ap.add_argument("--small", action="store_true", help="720p HEVC, under 400 MB an hour")
+    ap.add_argument("--fit", type=float, help="with --small: keep the file under this many MB")
+    ap.add_argument("--open", default="", help="number of the clip to begin with")
     ap.add_argument("--zoom", default="", help='clips to enlarge past black bars, as "name:1.2,name:1.2"')
     ap.add_argument("--seconds", type=float, help="stop early, for a test")
     a = ap.parse_args()
@@ -89,11 +91,12 @@ def main():
             t, name = row.split(" ", 1)
             m, sec = t.split(":")
             marks.append((int(m) * 60 + int(sec), name))
+    rate = min(2600, int(a.fit * 8000 / total * .985 - 165)) if a.fit else 750
     enc = ["-c:v", "libx264", "-preset", "veryfast", "-crf", a.crf, "-maxrate", f"{a.maxrate}k", "-bufsize", f"{a.maxrate * 2}k", "-bf", "0", "-g", "90",
            "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-video_track_timescale", "15360"]
     if a.small:
-        enc = ["-c:v", "libx265", "-preset", "fast", "-tag:v", "hvc1", "-crf", "26", "-g", "90", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709",
-               "-color_trc", "bt709", "-video_track_timescale", "15360", "-x265-params", "log-level=error:bframes=0:vbv-maxrate=750:vbv-bufsize=1000:open-gop=0"]
+        enc = ["-c:v", "libx265", "-preset", "fast", "-tag:v", "hvc1", "-crf", "22" if a.fit else "26", "-g", "90", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709",
+               "-color_trc", "bt709", "-video_track_timescale", "15360", "-x265-params", f"log-level=error:bframes=0:vbv-maxrate={rate}:vbv-bufsize={int(rate * 1.3)}:open-gop=0"]
     with tempfile.TemporaryDirectory(dir=a.out) as tmp:
         tmp = Path(tmp)
         cache = a.out / ".clips"
@@ -125,6 +128,8 @@ def main():
         for _ in range(4):
             bag = shots[:]
             rng.shuffle(bag)
+            if a.open and not run_of:                           # begin with the best shot
+                run_of.append(bag.pop(next(x for x in range(len(bag)) if clips[bag[x][2]].name.startswith(a.open))))
             while bag:
                 spot = next((x for x in range(len(bag)) if not run_of or bag[x][2] != run_of[-1][2]), 0)
                 run_of.append(bag.pop(spot))
@@ -196,7 +201,7 @@ def main():
                 print(f"  {start / FPS / 60:.0f} of {total / 60:.0f} minutes", flush=True)
         (tmp / "list.txt").write_text("".join(f"file '{p.name}'\n" for p in names))
         final = a.out / f"{mv.slug(a.title)}.mp4"
-        run(["-f", "concat", "-i", tmp / "list.txt", "-i", a.music, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k" if a.small else "256k",
+        run(["-f", "concat", "-i", tmp / "list.txt", "-i", a.music, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", ("160k" if a.fit else "128k") if a.small else "256k",
              "-t", f"{total:.3f}", "-movflags", "+faststart", tmp / "done.mp4"])
         (tmp / "done.mp4").replace(final)
     chapters = "\n".join(f"{t // 60}:{t % 60:02d} {n}" for t, n in marks if t < total)

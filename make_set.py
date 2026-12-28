@@ -28,6 +28,8 @@ MOODS = {
                   lead=["saw", "soft", "bell"], range=(73, 78), fixed=dict(waves=.25, air=[150, 900], room=2.8), mix=dict(lead=.85), arp=.85),
     "beach": dict(drums=["organic", "afro", "tropical", "organic"], bass=["off", "dub", "long", "roll"], sound=["sub", "sub", "log"], keys=["pluck", "piano", "rhodes"],
                   lead=["marimba", "whistle", "bell", "marimba"], range=(74, 79), fixed=dict(calm=True, pump=.55, room=2.6, swing=.14, waves=.8), mix=dict(drum=.92), arp=.5),
+    "island": dict(drums=["dembow", "chill", "tropical"], bass=["long", "dub", "dembow"], sound=["sub", "sub", "log"], keys=["pluck", "rhodes", "piano"], lead=["marimba", "whistle", "bell"],
+                   range=(72, 77), fixed=dict(calm=True, pump=.35, room=2.2, swing=.16, waves=1.1, kick=11), mix=dict(drum=.8, lead=.85), arp=.5),
     "night": dict(drums=["four", "broken", "four"], bass=["disco", "dub", "roll", "disco"], sound=["sub", "wobble", "sub"], keys=["rhodes", "organ", "piano"],
                   lead=["bell", "soft", "saw", "whistle"], range=(70, 75), fixed=dict(waves=.1, bright=.85, swing=.18, room=2.4), mix=dict(bass=1.15, lead=.75), arp=.4),
 }
@@ -38,7 +40,7 @@ def plan_for(mood, bars, rng):
     if mood == "study":
         body = [("verse", 8), ("hook", 8), ("groove", 8), ("hook", 8), ("break", 8), ("verse", 8), ("hook", 8)]
         start, end = [("intro", 4)], [("outro", 4)]
-    elif mood == "beach":
+    elif mood in ("beach", "island"):
         body = [("groove", 16), ("verse", 16), ("hook", 16), ("break", 8), ("verse", 8), ("hook", 16), ("groove", 8), ("break", 8), ("hook", 16)]
         start, end = [("intro", 8)], [("outro", 16)]
     else:
@@ -92,7 +94,7 @@ def main():
     mood, out = sys.argv[1], Path(sys.argv[2])
     spec = json.loads((Path(__file__).parent / "sets.json").read_text(encoding="utf-8"))[mood]
     out.mkdir(parents=True, exist_ok=True)
-    base = {"study": 5000, "drive": 6001, "beach": 7002, "night": 8003}[mood]
+    base = {"study": 5000, "drive": 6001, "beach": 7002, "night": 8003, "island": 9303}[mood]
     recipes = [recipe(mood, spec, k, base) for k in range(len(spec["tracks"]))]
     jobs = [(st, seed, str(out / f".{mood}{k:02d}.npy")) for k, (st, seed) in enumerate(recipes)]
     with ProcessPoolExecutor(2, max_tasks_per_child=1) as ex:

@@ -20,3 +20,8 @@ The goal is a channel YouTube will accept for monetization. Its policy excludes 
 7. Check yesterday's posts. If one failed because of the upload limit, reschedule it once for a day later. Don't try any other way round the limit.
 8. On the first Friday of the month, also build a mix of three or four videos already on the `media` branch with `make_mix.py` (under 15 minutes) and schedule it the same way.
 9. Never make anything public, never delete or edit videos that are already on the channel, and never force-push.
+
+## Real-footage videos
+
+`make_calm.py` (no drums: water, snow, shore), `make_set.py island`, `make_scenery.py --small --fit 94 --open <clip>` and `make_scenery_short.py` were used for Falling Water, Thin Air, Clear Water and Last Sun. The clips are not in this repository, so a scheduled run can't use them; it makes drawn videos as above.
+`suno_songs.json` lists sung songs drafted on Suno's free plan. They must not be used until they have been made again on a paid plan and downloaded through Suno.
