@@ -654,7 +654,7 @@ class Scene:
         self.ridge = cv2.GaussianBlur(ridge[None], (0, 0), 14)[0]
         rng = np.random.default_rng(8)
         self.stars = [(int(a), int(b), c) for a, b, c in
-                      zip(rng.uniform(0, W, 170), rng.uniform(0, 380, 170), rng.uniform(0.3, 1, 170))]
+                      zip(rng.uniform(0, W, 170), rng.uniform(0, HY - 203, 170), rng.uniform(0.3, 1, 170))]
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
         r = np.hypot((xx - W / 2) / (W * 0.62), (yy - H * 0.5) / (H * 0.70))
         v = 1 - 0.30 * np.clip(r - 0.55, 0, 1) ** 1.5
@@ -675,7 +675,7 @@ class Scene:
         img = np.repeat(col[:, None], w, 1)
         # drifting cloud bands
         u = (np.arange(w, dtype=np.float32)[None] * 1.1 + t * 2.2) % 1024
-        v = y[:, None] * 170 + y[:, None] ** 2 * 80
+        v = (y[:, None] * 170 + y[:, None] ** 2 * 80) * (HY / 583)
         n = cv2.remap(self.clouds, np.repeat(u, h, 0), np.repeat(v, w, 1).astype(np.float32),
                       cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
         a = np.clip((n - 0.35) * 0.55, 0, 0.62) * np.clip(np.sin(np.pi * np.clip(y * 0.98 + 0.05, 0, 1)), 0, 1)[:, None]
@@ -706,7 +706,7 @@ class Scene:
         dark = float(np.interp(p, KEYS, [SKIES[k][8] for k in self.look['times']]))
         if dark > 0:
             for sx, sy, b in self.stars:
-                tw = b * dark * (0.75 + 0.25 * math.sin(t * 2 + sx)) * (1 - sy / 400)
+                tw = b * dark * (0.75 + 0.25 * math.sin(t * 2 + sx)) * (1 - sy / (HY - 183))
                 if tw > 0.05:
                     c = sky[sy, sx].astype(float)
                     c = c + (255 - c) * tw
@@ -985,7 +985,7 @@ class Scene:
                 t0 = t * (15 + 5 * flock) + flock * 1250
                 for n in range(6 - flock * 2):
                     x = (t0 + n * 38 + 17 * math.sin(n * 2.4)) % (W + 400) - 200
-                    y = 235 + flock * 95 + abs(n - 2) * 15 + 9 * math.sin(t * 0.7 + n)
+                    y = HY - 348 + flock * 95 + abs(n - 2) * 15 + 9 * math.sin(t * 0.7 + n)
                     flap = math.sin(t * 7.5 + n * 1.3) * 7
                     size = 13 - flock * 4
                     c = (self.tone("shade", 0.5) * 0.8 + 20).tolist()
@@ -996,7 +996,7 @@ class Scene:
             age = t % 7
             if age < 0.8:
                 rng = np.random.default_rng(n + 40)
-                x, y = rng.uniform(300, W - 200), rng.uniform(30, 190)
+                x, y = rng.uniform(300, W - 200), HY - 583 + rng.uniform(30, 190)
                 for q in range(14):
                     u = age / 0.8 - q * 0.02
                     if 0 < u < 1:
@@ -1011,7 +1011,7 @@ class Scene:
                 if not 0 <= age < 1:
                     continue
                 rng = np.random.default_rng(n + 900)
-                cx, cy = rng.uniform(260, W - 260), rng.uniform(110, 300)
+                cx, cy = rng.uniform(260, W - 260), HY - 583 + rng.uniform(110, 300)
                 tint = np.array([(255, 190, 90), (255, 110, 170), (110, 210, 255), (170, 255, 190), (255, 240, 200)][n % 5], float)
                 reach = rng.uniform(120, 200) * (1 - (1 - age) ** 3)
                 for q in range(54):
@@ -1065,7 +1065,7 @@ class Scene:
 
     def put_boat(self, frame, t, beats, kick, light):
         h, w = self.car.shape[:2]
-        cx, by = 1160 + 26 * math.sin(t * 0.13), 868 + 5 * math.sin(beats * math.pi / 4) - 5 * kick
+        cx, by = 1160 + 26 * math.sin(t * 0.13), HY + 285 + 5 * math.sin(beats * math.pi / 4) - 5 * kick
         tilt = 2.6 * math.sin(beats * math.pi / 8 + 0.6)
         pad = 70
         x0, y0, ww, hh = int(cx - w / 2) - pad, int(by - h) - 30, w + 2 * pad, h + 60
