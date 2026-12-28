@@ -756,5 +756,583 @@
    "skyline": true,
    "viz": "rays"
   }
+ },
+ {
+  "title": "Red Dust Road",
+  "seed": 2101,
+  "description": "Drums first, then the horizon. An afro house drive across open country.",
+  "tags": [
+   "afro house",
+   "afro house 2026",
+   "tribal house"
+  ],
+  "music": {
+   "bpm": 121,
+   "key": 8,
+   "chords": [
+    5,
+    5,
+    3,
+    4
+   ],
+   "drums": "afro",
+   "bass": "dub",
+   "bass_sound": "log",
+   "keys": "pluck",
+   "lead": "marimba",
+   "range": 76,
+   "plan": [
+    [
+     "intro",
+     8
+    ],
+    [
+     "groove",
+     8
+    ],
+    [
+     "hook",
+     16
+    ],
+    [
+     "verse",
+     8
+    ],
+    [
+     "break",
+     8
+    ],
+    [
+     "build",
+     4
+    ],
+    [
+     "drop",
+     16
+    ],
+    [
+     "outro",
+     8
+    ]
+   ],
+   "waves": 0.35,
+   "mix": {
+    "drum": 1.05,
+    "arp": 0.8
+   }
+  },
+  "look": {
+   "scene": "drive",
+   "land": "savanna",
+   "times": [
+    "savanna",
+    "golden",
+    "ember"
+   ],
+   "sun": [
+    225,
+    60
+   ],
+   "car": "cream",
+   "vehicle": "van",
+   "roadside": "acacias",
+   "viz": "rays"
+  }
+ },
+ {
+  "title": "Slow Burn Sunday",
+  "seed": 2202,
+  "description": "Log drums, soft keys and nowhere to be until Monday. Amapiano for the drive home.",
+  "tags": [
+   "amapiano",
+   "amapiano 2026",
+   "amapiano instrumental"
+  ],
+  "music": {
+   "bpm": 112,
+   "key": 1,
+   "chords": [
+    3,
+    2,
+    5,
+    1
+   ],
+   "drums": "piano",
+   "bass": "log",
+   "bass_sound": "log",
+   "keys": "rhodes",
+   "lead": "whistle",
+   "range": 76,
+   "plan": [
+    [
+     "intro",
+     4
+    ],
+    [
+     "groove",
+     8
+    ],
+    [
+     "verse",
+     8
+    ],
+    [
+     "hook",
+     16
+    ],
+    [
+     "break",
+     8
+    ],
+    [
+     "build",
+     4
+    ],
+    [
+     "drop",
+     16
+    ],
+    [
+     "outro",
+     8
+    ]
+   ],
+   "swing": 0.12,
+   "waves": 0.2,
+   "mix": {
+    "bass": 1.25,
+    "drum": 0.85
+   }
+  },
+  "look": {
+   "scene": "drive",
+   "land": "city",
+   "times": [
+    "pink",
+    "sunset",
+    "dusk"
+   ],
+   "sun": [
+    240,
+    150
+   ],
+   "mirror": true,
+   "car": "mint",
+   "vehicle": "van",
+   "roadside": "blocks",
+   "extra": "lamps",
+   "skyline": true,
+   "viz": "ring"
+  }
+ },
+ {
+  "title": "Rain on the Ring Road",
+  "seed": 2303,
+  "description": "Two-step, wet tarmac and every light on green. UK garage for late nights.",
+  "tags": [
+   "uk garage",
+   "ukg",
+   "2 step garage"
+  ],
+  "music": {
+   "bpm": 132,
+   "key": 6,
+   "chords": [
+    5,
+    3,
+    1,
+    2
+   ],
+   "drums": "garage",
+   "bass": "garage",
+   "bass_sound": "wobble",
+   "keys": "organ",
+   "lead": "bell",
+   "range": 77,
+   "plan": [
+    [
+     "intro",
+     8
+    ],
+    [
+     "groove",
+     8
+    ],
+    [
+     "hook",
+     16
+    ],
+    [
+     "verse",
+     8
+    ],
+    [
+     "break",
+     8
+    ],
+    [
+     "build",
+     4
+    ],
+    [
+     "drop",
+     16
+    ],
+    [
+     "outro",
+     8
+    ]
+   ],
+   "swing": 0.3,
+   "waves": 1.3,
+   "air": [
+    1200,
+    7000
+   ],
+   "wave": 17,
+   "mix": {
+    "bass": 1.1
+   }
+  },
+  "look": {
+   "scene": "drive",
+   "land": "city",
+   "times": [
+    "night",
+    "neon",
+    "night"
+   ],
+   "sun": [
+    275,
+    300
+   ],
+   "moon": true,
+   "rain": true,
+   "car": "teal",
+   "vehicle": "car",
+   "board": false,
+   "roadside": "blocks",
+   "extra": "lamps",
+   "skyline": true,
+   "viz": "none"
+  }
+ },
+ {
+  "title": "Redline After Dark",
+  "seed": 2404,
+  "description": "Cowbells, distortion and an empty road. Drift phonk, volume up.",
+  "tags": [
+   "phonk",
+   "drift phonk",
+   "phonk instrumental"
+  ],
+  "music": {
+   "bpm": 138,
+   "key": 4,
+   "chords": [
+    5,
+    5,
+    3,
+    4
+   ],
+   "drums": "phonk",
+   "bass": "eight",
+   "bass_sound": "808",
+   "keys": "organ",
+   "lead": "cowbell",
+   "busy": true,
+   "range": 72,
+   "plan": [
+    [
+     "intro",
+     8
+    ],
+    [
+     "groove",
+     8
+    ],
+    [
+     "hook",
+     16
+    ],
+    [
+     "verse",
+     8
+    ],
+    [
+     "break",
+     8
+    ],
+    [
+     "build",
+     4
+    ],
+    [
+     "drop",
+     16
+    ],
+    [
+     "outro",
+     8
+    ]
+   ],
+   "arp": false,
+   "swing": 0,
+   "kick": 7.5,
+   "waves": 0.2,
+   "room": 1.4,
+   "mix": {
+    "bass": 1.35,
+    "keys": 0.55,
+    "pad": 0.7,
+    "lead": 1.05,
+    "drum": 1.1
+   }
+  },
+  "look": {
+   "scene": "drive",
+   "land": "city",
+   "times": [
+    "crimson",
+    "crimson",
+    "deepnight"
+   ],
+   "sun": [
+    265,
+    290
+   ],
+   "moon": true,
+   "car": "black",
+   "vehicle": "car",
+   "board": false,
+   "roadside": "blocks",
+   "skyline": true,
+   "viz": "rays"
+  }
+ },
+ {
+  "title": "Desert Signal",
+  "seed": 2505,
+  "description": "One road, one moon and something humming in the distance. Melodic techno.",
+  "tags": [
+   "melodic techno",
+   "melodic house and techno",
+   "techno"
+  ],
+  "music": {
+   "bpm": 125,
+   "key": 11,
+   "chords": [
+    5,
+    5,
+    3,
+    2
+   ],
+   "drums": "techno",
+   "bass": "sixteen",
+   "keys": "pluck",
+   "lead": "saw",
+   "range": 74,
+   "plan": [
+    [
+     "intro",
+     8
+    ],
+    [
+     "groove",
+     8
+    ],
+    [
+     "hook",
+     16
+    ],
+    [
+     "verse",
+     8
+    ],
+    [
+     "break",
+     8
+    ],
+    [
+     "build",
+     4
+    ],
+    [
+     "drop",
+     16
+    ],
+    [
+     "outro",
+     8
+    ]
+   ],
+   "room": 3.2,
+   "waves": 0.5,
+   "air": [
+    150,
+    900
+   ],
+   "bright": 0.9,
+   "mix": {
+    "lead": 0.85,
+    "arp": 1.5
+   }
+  },
+  "look": {
+   "scene": "drive",
+   "land": "desert",
+   "times": [
+    "dusk",
+    "bluehour",
+    "deepnight"
+   ],
+   "sun": [
+    70,
+    295
+   ],
+   "moon": true,
+   "car": "white",
+   "vehicle": "car",
+   "board": false,
+   "roadside": "cacti",
+   "viz": "ring"
+  }
+ },
+ {
+  "title": "Calle del Sol",
+  "seed": 2606,
+  "description": "Sun on the bonnet, dembow in the doors. An instrumental reggaeton cruise.",
+  "tags": [
+   "reggaeton instrumental",
+   "latin music",
+   "dembow"
+  ],
+  "music": {
+   "bpm": 95,
+   "key": 2,
+   "chords": [
+    5,
+    3,
+    0,
+    4
+   ],
+   "drums": "dembow",
+   "bass": "dembow",
+   "keys": "pluck",
+   "lead": "whistle",
+   "range": 77,
+   "plan": [
+    [
+     "intro",
+     4
+    ],
+    [
+     "groove",
+     8
+    ],
+    [
+     "hook",
+     16
+    ],
+    [
+     "break",
+     8
+    ],
+    [
+     "drop",
+     16
+    ],
+    [
+     "outro",
+     8
+    ]
+   ],
+   "swing": 0,
+   "waves": 0.6,
+   "mix": {
+    "bass": 1.15
+   }
+  },
+  "look": {
+   "scene": "drive",
+   "times": [
+    "midday",
+    "golden",
+    "pink"
+   ],
+   "sun": [
+    238,
+    110
+   ],
+   "mirror": true,
+   "car": "red",
+   "vehicle": "car",
+   "roadside": "palms",
+   "skyline": true,
+   "viz": "rays"
+  }
+ },
+ {
+  "title": "Coast Road",
+  "seed": 1,
+  "description": "Windows down, sea on one side, sun going down.",
+  "tags": [
+   "beach house",
+   "summer house"
+  ],
+  "music": {
+   "bpm": 122,
+   "plan": [
+    [
+     "intro",
+     8
+    ],
+    [
+     "groove",
+     8
+    ],
+    [
+     "verse",
+     16
+    ],
+    [
+     "hook",
+     16
+    ],
+    [
+     "break",
+     8
+    ],
+    [
+     "build",
+     4
+    ],
+    [
+     "drop",
+     16
+    ],
+    [
+     "outro",
+     8
+    ]
+   ]
+  },
+  "look": {
+   "scene": "drive",
+   "times": [
+    "golden",
+    "sunset",
+    "dusk"
+   ],
+   "sun": [
+    215,
+    10
+   ],
+   "car": "coral",
+   "vehicle": "car",
+   "roadside": "palms",
+   "viz": "rays"
+  }
  }
 ]

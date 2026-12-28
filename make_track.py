@@ -28,6 +28,17 @@ ENERGY = {  # section: which parts play, and how bright it is
 }
 
 
+# Drum patterns on a grid of sixteenths. Styles not listed here use the originals below.
+BEATS = {
+    "afro": dict(kicks=(0, 4, 8, 12), snares=(), rims=(3, 6, 10, 14), hats=(2, 6, 10, 14), shaker=1.5, congas=9),
+    "piano": dict(kicks=(0, 4, 8, 12), snares=(), rims=(4, 7, 12, 15), hats=(2, 6, 10, 14), shaker=1.7, congas=6),
+    "garage": dict(kicks=(0, 10), snares=(4, 12), rims=(7, 15), hats=(2, 3, 6, 9, 11, 14), shaker=.8, congas=0),
+    "phonk": dict(kicks=(0, 4, 8, 12), snares=(4, 12), rims=(), hats=(0, 2, 4, 6, 8, 10, 12, 13, 14), shaker=0, congas=0),
+    "techno": dict(kicks=(0, 4, 8, 12), snares=(4, 12), rims=(7, 10), hats=(2, 6, 10, 14), shaker=.8, congas=0),
+    "dembow": dict(kicks=(0, 4, 8, 12), snares=(3, 6, 11, 14), rims=(), hats=(2, 6, 10, 14), shaker=.7, congas=3),
+}
+
+
 def hz(m):
     return 440 * 2 ** ((m - 69) / 12)
 
@@ -125,8 +136,13 @@ def make(style, seed):
         t = tt(.22)
         return edge(np.sin(2 * np.pi * (f * t + 1.2 * (1 - np.exp(-t * 40)))) * np.exp(-t * 20))
 
-    kicks = {"four": (0, 4, 8, 12), "chill": (0, 7, 10), "tropical": (0, 4, 8, 12), "broken": (0, 6, 10)}[style["drums"]]
+    kicks = {"four": (0, 4, 8, 12), "chill": (0, 7, 10), "tropical": (0, 4, 8, 12), "broken": (0, 6, 10)}.get(style["drums"])
+    beat = BEATS.get(style["drums"])
     snare = clap if style["drums"] != "chill" else rim * 1.6
+    if beat:
+        kicks = beat["kicks"]
+        spots = np.sort(rng.choice([1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15], beat["congas"], False)) if beat["congas"] else []
+        tuned = [(int(k), float(rng.choice([165, 200, 240, 290, 350])), float(rng.uniform(.10, .19)), float(rng.uniform(-.7, .7))) for k in spots]
     perc = [(int(k), float(f), float(g), float(p)) for k, f, g, p in zip(
         np.sort(rng.choice([1, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15], 5, False)),
         rng.choice([200, 240, 290, 350], 5), rng.uniform(.10, .16, 5), rng.uniform(-.6, .6, 5))]
@@ -163,6 +179,10 @@ def make(style, seed):
             f = hz(m)
             return edge(np.sin(2 * np.pi * f * t + (1.0 if kind == "bell" else .5) * np.exp(-t * 11) * np.sin(2 * np.pi * f * r * t))
                         * np.exp(-t * dec), .002, .1)
+        if kind == "cowbell":
+            t = tt(.42)
+            sq = sum(np.sin(2 * np.pi * hz(m) * h * q * t) / h * g for h in (1, 3, 5) for q, g in ((1, 1), (1.4983, .55)))
+            return edge(filt(np.tanh(1.8 * sq), [400, 6000], "band", 1) * (np.exp(-t * 7) * .6 + np.exp(-t * 32)), .001, .06) * .8
         t = tt(L + .22)
         vib = .12 * np.clip((t - .2) * 4, 0, 1) * np.sin(2 * np.pi * 5.1 * t)
         ph = 2 * np.pi * np.cumsum(hz(m + vib)) / SR
@@ -198,16 +218,26 @@ def make(style, seed):
                 out.append((bar * 4 + p, scale[pos], d))
         return out
 
+    if style.get("busy"):
+        rhythms = [[(0, .5), (.75, .5), (1.5, .5), (2, .5), (2.75, .5), (3.5, .5)], [(0, .5), (.5, .5), (1, .5), (1.75, .5), (2.5, .5), (3, .5)],
+                   [(0, .75), (.75, .75), (1.5, .5), (2, .75), (2.75, .5), (3.25, .5)], [(0, .5), (1, .5), (1.5, .5), (2.25, .5), (3, .5), (3.5, .5)]]
     pick = rng.permutation(len(rhythms))
     mel_a = phrase(top, rhythms[pick[0]], rhythms[pick[1]])
     mel_b = phrase(top + 5, rhythms[pick[2]], rhythms[pick[0]])
 
     comp = {"piano": [(0, 3, 6, 10, 13), (0, 3, 6, 9, 12, 14)], "organ": [(2, 6, 10, 14), (2, 6, 10, 13, 14)],
             "rhodes": [(0, 7), (0, 6, 11)], "pluck": [(0, 3, 6, 10, 13), (2, 5, 8, 11, 14)]}[style["keys"]]
+    comp = {"garage": [(3, 6, 11), (0, 3, 9, 14)], "dembow": [(0, 3, 6, 8, 11, 14)] * 2, "piano": [(0, 6, 9), (2, 7, 12)],
+            "afro": [(0, 3, 6, 9, 12), (0, 3, 6, 10, 14)], "techno": [(0, 3, 6, 9, 12, 15), (2, 5, 8, 11, 14)]}.get(style["drums"], comp)
     lines = {"off": [(2, 0, .9), (6, 0, .9), (10, 0, .9), (14, 0, .9)],
              "roll": [(2, 0, .8), (3, 0, .6), (6, 0, .9), (7, 12, .5), (10, 0, .9), (11, 0, .5), (13, 7, .6), (14, 0, .9)],
              "disco": [(0, 0, .8), (2, 12, .6), (4, 0, .8), (6, 12, .6), (8, 0, .8), (10, 12, .6), (12, 7, .8), (14, 12, .6)],
              "long": [(0, 0, 5), (6, 0, 1.5), (10, 0, 3), (14, 7, 1.5)],
+             "log": [(3, 0, 1.6), (6, 0, 1.2), (7, 12, .8), (10, 0, 1.6), (12, 7, 1), (14, 0, 1.4)],
+             "garage": [(0, 0, 1.6), (3, 12, .6), (6, 0, 1.), (10, 0, 1.6), (13, 7, .6)],
+             "eight": [(0, 0, 2.4), (3, 0, 1.4), (6, 0, 1.4), (8, 0, 2.4), (11, 0, 1.4), (14, 12, 1.2)],
+             "sixteen": [(k, 0, .8) for k in range(16) if k % 4],
+             "dembow": [(0, 0, 2.), (3, 0, 1.), (6, 0, 1.4), (8, 0, 2.), (11, 0, 1.), (14, 7, 1.)],
              "dub": [(0, 0, 2.5), (3, 0, 1), (6, 7, 1.5), (11, 12, .8), (12, 0, 2.5)]}[style["bass"]]
 
     # ---- arrange
@@ -226,17 +256,31 @@ def make(style, seed):
                 i = int(at * SR)
                 n = int(b * SR)
                 duck[i:i + n] = np.minimum(duck[i:i + n], 1 - .72 * np.exp(-np.arange(min(n, N - i)) / SR * 8.5))
-            if name != "intro" and bar < bars - 2:
-                for k in ((4, 12)):
-                    add("drum", snare, t0 + step(k), .30)
-                for k in ((2, 6, 10, 14) if style["drums"] in ("four", "tropical") else (2, 6, 11, 14)):
-                    add("drum", ohat if style["drums"] == "four" else hat * 1.4, t0 + step(k), .16, .12)
-            if name in ("verse", "hook", "drop") or style["drums"] == "chill":
-                for k in range(16):
-                    add("drum", shaker, t0 + step(k), (.10, .045, .13, .055)[k % 4], -.35)
-            if name in ("groove", "verse", "hook", "drop") and style["drums"] != "chill":
-                for k, f, g, p in perc:
-                    add("drum", conga(f), t0 + step(k), g, p)
+            if beat:
+                full = name != "intro" and bar < bars - 2
+                for k in beat["snares"] if full else ():
+                    add("drum", clap * (.8 if style["drums"] == "dembow" else 1), t0 + step(k), .30)
+                for k in beat["rims"] if full else ():
+                    add("drum", rim, t0 + step(k), .34, .3)
+                for k in beat["hats"] if full or name == "intro" and run >= 2 else ():
+                    add("drum", ohat if k % 4 == 2 and style["drums"] in ("techno", "phonk", "garage") else hat * 1.3, t0 + step(k), .13, .12)
+                for k in range(16) if beat["shaker"] else ():
+                    add("drum", shaker, t0 + step(k), (.10, .045, .13, .055)[k % 4] * beat["shaker"], -.35)
+                if full:
+                    for k, f, g, p in tuned if beat["congas"] else ():
+                        add("drum", conga(f), t0 + step(k), g, p)
+            else:
+                if name != "intro" and bar < bars - 2:
+                    for k in ((4, 12)):
+                        add("drum", snare, t0 + step(k), .30)
+                    for k in ((2, 6, 10, 14) if style["drums"] in ("four", "tropical") else (2, 6, 11, 14)):
+                        add("drum", ohat if style["drums"] == "four" else hat * 1.4, t0 + step(k), .16, .12)
+                if name in ("verse", "hook", "drop") or style["drums"] == "chill":
+                    for k in range(16):
+                        add("drum", shaker, t0 + step(k), (.10, .045, .13, .055)[k % 4], -.35)
+                if name in ("groove", "verse", "hook", "drop") and style["drums"] != "chill":
+                    for k, f, g, p in perc:
+                        add("drum", conga(f), t0 + step(k), g, p)
         # pad
         d = B + .12
         st = np.zeros((int(d * SR), 2))
@@ -253,6 +297,19 @@ def make(style, seed):
                 dd = b / 4 * l * 1.4
                 m = roots[bar % nc] + o
                 w = np.sin(2 * np.pi * hz(m) * tt(dd)) * .9 + filt(saw(hz(m), dd), 480 + 260 * E["bright"]) * .5
+                sound = style.get("bass_sound", "sub")
+                if sound == "log":                          # a hollow, falling log drum
+                    t = tt(dd + .12)
+                    fall = hz(m) * (t + .035 * (1 - np.exp(-t * 28)))
+                    w = np.tanh(2.2 * np.sin(2 * np.pi * fall) * np.exp(-t * 5.5)) + .25 * np.sin(6 * np.pi * fall) * np.exp(-t * 26)
+                elif sound == "808":                        # long, driven and gritty
+                    t = tt(dd)
+                    w = np.tanh(3.4 * np.sin(2 * np.pi * hz(m) * (t + .02 * (1 - np.exp(-t * 40)))) * np.exp(-t * 2.2))
+                elif sound == "wobble":
+                    t = tt(dd)
+                    q = .5 + .5 * np.cos(2 * np.pi * t / (b / 2))
+                    raw = saw(hz(m), dd) + saw(hz(m) * 1.007, dd)
+                    w = np.sin(2 * np.pi * hz(m) * t) + (filt(raw, 280) * (1 - q) + filt(raw, 900) * q) * .4
                 add("bass", edge(np.tanh(w), .005, .03), t0 + step(k), .36 * E["bass"])
         if E["keys"] and bar < bars - 2:
             for k in comp[bar % 2]:
@@ -286,11 +343,11 @@ def make(style, seed):
             n = int(2.6 * SR)
             add("fx", filt(rng.standard_normal((n, 2)), 5000, "high") * np.exp(-tt(2.6)[:n] * 1.9)[:, None], t0, .09)
 
-    # ---- waves on the shore
+    # ---- waves on the shore, or whatever the place sounds like
     pos = np.arange(N) / SR / B
     quiet = np.array([1. if p in ("intro", "break", "outro") else .12 for p in plan] + [1.])
     swell = np.interp(pos, np.arange(len(quiet)), quiet) * (.4 + .6 * np.sin(np.pi * np.arange(N) / SR / style.get("wave", 5)) ** 2)
-    bus["fx"] += (filt(rng.standard_normal((N, 2)), [250, 2600], "band", 1) * swell[:, None] * .08).astype(np.float32)
+    bus["fx"] += (filt(rng.standard_normal((N, 2)), style.get("air", [250, 2600]), "band", 1) * swell[:, None] * .08 * style.get("waves", 1)).astype(np.float32)
 
     # ---- balance by measuring each part while it plays
     for k, x in bus.items():

@@ -135,11 +135,15 @@ SKIES = {   # the same eight colours at each time of day, then how starry it is
     "dusk":      [(14, 18, 54), (92, 52, 122), (244, 116, 104), (22, 26, 70), (255, 158, 104), (106, 88, 140), (12, 12, 36), (196, 84, 124), 1],
     "bluehour":  [(12, 28, 92), (44, 82, 172), (150, 160, 220), (20, 44, 112), (238, 240, 255), (104, 122, 190), (10, 16, 48), (104, 126, 204), .7],
     "night":     [(8, 12, 38), (24, 34, 84), (66, 74, 134), (12, 22, 58), (240, 240, 250), (82, 90, 146), (6, 8, 26), (58, 66, 122), 1],
+    "savanna":   [(86, 150, 196), (244, 198, 132), (255, 224, 150), (120, 130, 120), (255, 246, 208), (255, 234, 200), (58, 44, 36), (255, 240, 214), 0],
+    "neon":      [(16, 12, 50), (74, 30, 110), (214, 70, 150), (30, 24, 72), (240, 236, 255), (112, 94, 160), (10, 8, 30), (110, 56, 138), .6],
+    "crimson":   [(16, 6, 18), (84, 12, 30), (206, 40, 44), (40, 12, 26), (255, 226, 206), (140, 88, 100), (12, 5, 14), (112, 24, 40), .5],
     "deepnight": [(5, 8, 28), (16, 24, 64), (48, 52, 106), (9, 16, 46), (246, 242, 236), (70, 78, 130), (5, 6, 20), (44, 50, 100), 1],
 }
 CARS = {"coral": ((238, 98, 84), (186, 62, 68)), "teal": ((38, 158, 160), (20, 108, 120)), "violet": ((150, 104, 214), (100, 66, 160)),
         "mint": ((128, 208, 178), (78, 156, 138)), "yellow": ((250, 194, 62), (212, 142, 40)), "cream": ((232, 156, 82), (184, 108, 58)),
-        "navy": ((62, 96, 164), (38, 62, 118))}
+        "navy": ((62, 96, 164), (38, 62, 118)), "black": ((58, 56, 70), (34, 32, 44)), "white": ((232, 232, 238), (178, 182, 196)),
+        "red": ((214, 48, 52), (150, 28, 40))}
 DEFAULT_LOOK = dict(scene="drive", times=["golden", "sunset", "dusk"], sun=[215, 10], car="coral", vehicle="car",
                     roadside="palms", viz="rays")
 
@@ -155,15 +159,22 @@ def tile_noise(h, w, stretch, seed, rough=1.6):
     return ((n - n.mean()) / n.std()).astype(np.float32)
 
 
-def ground_texture():
+LANDS = {   # sand or kerb, then what lies beyond it
+    "beach": ((238, 206, 158), (112, 134, 84)), "savanna": ((206, 128, 84), (196, 160, 82)),
+    "desert": ((222, 170, 124), (212, 156, 112)), "city": ((150, 148, 160), (92, 92, 106)),
+}
+
+
+def ground_texture(land="beach"):
+    near_c, far_c = LANDS[land]
     ppu, h = 32, 2048                       # across: -16..16 units, along: 32 units
     x = (np.arange(1024) + 0.5) / ppu - 16
     rng = np.random.default_rng(4)
     grain = rng.normal(0, 1, (h, 1024)).astype(np.float32)
     dunes = tile_noise(h, 1024, 1.0, 5)
-    sand = np.array([238, 206, 158], np.float32) + (dunes * 7 + grain * 5)[..., None]
+    sand = np.array(near_c, np.float32) + (dunes * 7 + grain * 5)[..., None]
     road = np.array([92, 90, 100], np.float32) + (grain * 5 + dunes * 2)[..., None]
-    edge = np.clip((4.25 + dunes * 0.09 - np.abs(x)[None]) * 9, 0, 1)[..., None]
+    edge = np.clip((4.25 + dunes * (0.09 if land != 'city' else 0) - np.abs(x)[None]) * 9, 0, 1)[..., None]
     img = sand * (1 - edge) + road * edge
     for lane in (-3.75, 3.75):
         m = np.clip((0.07 - np.abs(x - lane)) * 40 + 0.5, 0, 1)[None, :, None]
@@ -172,8 +183,8 @@ def ground_texture():
     m = (np.clip((0.09 - np.abs(x)) * 40 + 0.5, 0, 1)[None] * (z < 3.4)[:, None])[..., None]
     img = img * (1 - m) + np.array([255, 236, 190], np.float32) * m
     # scrub growing beyond the sand on the land side
-    scrub = np.clip((x[None] - 8.6 + dunes * 0.9) * 1.6, 0, 1)[..., None] * 0.8
-    img = img * (1 - scrub) + (np.array([112, 134, 84], np.float32) + (grain * 12)[..., None]) * scrub
+    scrub = np.clip((x[None] - 8.6 + dunes * (0.9 if land != 'city' else 0)) * (1.6 if land != 'city' else 9), 0, 1)[..., None] * 0.8
+    img = img * (1 - scrub) + (np.array(far_c, np.float32) + (grain * 12)[..., None]) * scrub
     img = np.clip(img, 0, 255).astype(np.uint8)
     wrapped = np.vstack([img[-256:], img, img[:256]])
     far = cv2.GaussianBlur(wrapped, (0, 0), sigmaX=5, sigmaY=50)[256:-256]
@@ -231,7 +242,7 @@ def draw_palm(seed):
     return levels
 
 
-def draw_car(paint):
+def draw_car(paint, surf=True):
     """An invented open-top beach car seen from behind. Returns RGBA."""
     s, w, h = 3, 460, 400
     im = Image.new("RGBA", (w * s, h * s), (0, 0, 0, 0))
@@ -262,7 +273,8 @@ def draw_car(paint):
     b.ellipse([286 * s, 6 * s, 336 * s, 300 * s], fill=(250, 240, 214))
     b.ellipse([293 * s, 16 * s, 329 * s, 290 * s], fill=(64, 178, 180))
     b.rectangle([308 * s, 12 * s, 314 * s, 296 * s], fill=(250, 240, 214))
-    im.alpha_composite(board.rotate(-17, center=(311 * s, 230 * s), resample=Image.BICUBIC))
+    if surf:
+        im.alpha_composite(board.rotate(-17, center=(311 * s, 230 * s), resample=Image.BICUBIC))
     # two friends
     for x, hair, shirt in ((160, (62, 40, 38), (246, 206, 96)), (262, (150, 84, 50), (90, 150, 190))):
         rr(x - 40, 190, x + 40, 250, 24, shirt)
@@ -430,11 +442,132 @@ def draw_lamp(seed):
     return levels_of(cov, lit)
 
 
+def draw_acacia(seed):
+    rng = np.random.default_rng(seed)
+    w, h, s = 1100, 1400, 2
+    cov, lit = Image.new("L", (w * s, h * s), 0), Image.new("L", (w * s, h * s), 30)
+    dc, dl = ImageDraw.Draw(cov), ImageDraw.Draw(lit)
+
+    def limb(a, b, bend, w0, w1):
+        for u in np.linspace(0, 1, 90):
+            x = a[0] + (b[0] - a[0]) * u + bend * math.sin(math.pi * u)
+            y = a[1] + (b[1] - a[1]) * u
+            r = w0 + (w1 - w0) * u
+            dc.ellipse([(x - r) * s, (y - r) * s, (x + r) * s, (y + r) * s], fill=255)
+            dl.ellipse([(x - r) * s, (y - r) * s, (x - r * .1) * s, (y + r) * s], fill=90)
+
+    limb((560, 1400), (540, 980), 26, 30, 20)
+    tops = []
+    for x in (170, 340, 520, 700, 900):
+        y = 640 + rng.uniform(-40, 40)
+        limb((540, 990), (x, y), (x - 540) * .12, 17, 7)
+        tops.append((x, y))
+    for x, y in tops + [(430, 575), (640, 570)]:
+        for _ in range(34):
+            q, v = rng.normal(0, 95), rng.normal(0, 17)
+            r = rng.uniform(26, 48)
+            cx, cy = np.clip(x + q, 70, 1030), y - 34 + v
+            dc.ellipse([(cx - r * 1.5) * s, (cy - r * .62) * s, (cx + r * 1.5) * s, (cy + r * .62) * s], fill=255)
+            dl.ellipse([(cx - r * 1.5) * s, (cy - r * .62) * s, (cx + r * 1.5) * s, (cy + r * .62) * s], fill=int(np.clip(110 - v * 3 + rng.uniform(-14, 14), 40, 200)))
+    return levels_of(cov, lit)
+
+
+def draw_cactus(seed):
+    rng = np.random.default_rng(seed)
+    w, h, s = 1100, 1400, 2
+    cov, lit = Image.new("L", (w * s, h * s), 0), Image.new("L", (w * s, h * s), 40)
+    dc, dl = ImageDraw.Draw(cov), ImageDraw.Draw(lit)
+
+    def tube(pts, r):
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            for u in np.linspace(0, 1, 70):
+                x, y = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
+                dc.ellipse([(x - r) * s, (y - r) * s, (x + r) * s, (y + r) * s], fill=255)
+        for off, v in ((-.62, 150), (-.2, 105), (.25, 70)):
+            for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+                dl.line([(x0 + off * r) * s, y0 * s, (x1 + off * r) * s, y1 * s], fill=v, width=int(r * .26 * s))
+
+    tube([(550, 1400), (550, 330 + rng.uniform(-40, 60))], 74)
+    a, b = rng.uniform(760, 900), rng.uniform(640, 860)
+    tube([(550, a), (330, a), (330, a - rng.uniform(230, 330))], 50)
+    tube([(550, b), (770, b), (770, b - rng.uniform(200, 300))], 48)
+    return levels_of(cov, lit)
+
+
+def draw_block(seed):
+    """A city block; the lit windows take a colour of their own."""
+    rng = np.random.default_rng(seed)
+    w, h, s = 1100, 1400, 2
+    cov, lit = Image.new("L", (w * s, h * s), 0), Image.new("L", (w * s, h * s), 0)
+    dc, dl = ImageDraw.Draw(cov), ImageDraw.Draw(lit)
+    top = int(rng.integers(60, 420))
+    dc.rectangle([330 * s, top * s, 770 * s, h * s], fill=255)
+    if rng.random() < .6:
+        dc.rectangle([400 * s, (top - 50) * s, 520 * s, top * s], fill=255)
+    dl.rectangle([330 * s, top * s, 342 * s, h * s], fill=46)
+    dl.rectangle([330 * s, top * s, 770 * s, (top + 8) * s], fill=60)
+    cols, rows = int(rng.integers(5, 8)), int((1220 - top) / 62)
+    cw = 400 / cols
+    for i in range(rows):
+        for j in range(cols):
+            v = int(rng.choice([18, 18, 26, 150, 215, 245], p=[.26, .2, .14, .14, .16, .10]))
+            x, y = 350 + j * cw, top + 34 + i * 62
+            dl.rectangle([x * s, y * s, (x + cw * .62) * s, (y + 36) * s], fill=v)
+    dl.rectangle([350 * s, 1275 * s, 750 * s, 1375 * s], fill=170)          # shopfront
+    for x in (450, 550, 650):
+        dl.rectangle([x * s, 1275 * s, (x + 7) * s, 1375 * s], fill=20)
+    dl.rectangle([350 * s, 1246 * s, 750 * s, 1262 * s], fill=255)
+    return levels_of(cov, lit)
+
+
+def draw_oncoming(paint):
+    """The front of a passing car, headlights on. Returns RGBA."""
+    s, w, h = 2, 400, 300
+    im = Image.new("RGBA", (w * s, h * s), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+
+    def rr(x0, y0, x1, y1, r, fill):
+        d.rounded_rectangle([x0 * s, y0 * s, x1 * s, y1 * s], r * s, fill=fill)
+
+    body, deep = CARS[paint]
+    gloss = tuple(int(c + (255 - c) * 0.3) for c in body)
+    rr(50, 220, 100, 292, 12, (26, 22, 34))
+    rr(300, 220, 350, 292, 12, (26, 22, 34))
+    d.polygon([(x * s, y * s) for x, y in ((92, 126), (124, 34), (276, 34), (308, 126))], fill=deep)
+    d.polygon([(x * s, y * s) for x, y in ((106, 122), (134, 46), (266, 46), (294, 122))], fill=(120, 144, 170))
+    d.polygon([(x * s, y * s) for x, y in ((150, 122), (184, 46), (212, 46), (178, 122))], fill=(168, 186, 204))
+    rr(36, 112, 364, 252, 34, body)
+    rr(60, 120, 340, 130, 5, gloss)
+    rr(130, 176, 270, 216, 10, (44, 40, 54))
+    for y in (186, 198):
+        rr(138, y, 262, y + 4, 2, (170, 168, 180))
+    rr(28, 232, 372, 256, 10, (222, 218, 224))
+    for x in (52, 292):
+        d.ellipse([x * s, 162 * s, (x + 56) * s, 218 * s], fill=(214, 210, 214))
+        d.ellipse([(x + 6) * s, 168 * s, (x + 50) * s, 212 * s], fill=(255, 250, 226))
+    return np.array(im.resize((w, h), Image.LANCZOS))
+
+
+def draw_tuft(seed):
+    rng = np.random.default_rng(seed)
+    w, h, s = 1100, 1400, 1
+    cov, lit = Image.new("L", (w, h), 0), Image.new("L", (w, h), 30)
+    dc, dl = ImageDraw.Draw(cov), ImageDraw.Draw(lit)
+    for _ in range(46):
+        x = rng.normal(550, 120)
+        lean, tall, bw = rng.normal((x - 550) * 1.5, 70), rng.uniform(500, 1250), rng.uniform(16, 30)
+        mid = (x + lean * .35, h - tall * .6)
+        poly = [(x - bw, h), (mid[0] - bw * .7, mid[1]), (x + lean, h - tall), (mid[0] + bw * .7, mid[1]), (x + bw, h)]
+        dc.polygon(poly, fill=255)
+        dl.polygon(poly, fill=int(rng.uniform(60, 210)))
+    return levels_of(cov, lit)
+
+
 def draw_skyline():
     """Tall lit buildings; the scene lifts each one with its own frequency."""
     rng = np.random.default_rng(77)
     out, x = [], 0
-    while x < 1250:
+    while x < 2000:
         w = int(rng.integers(26, 58))
         wall = np.zeros((420, w), np.uint8)
         for y in range(8, 420, 11):
@@ -486,12 +619,17 @@ class Scene:
     def __init__(self, info, title, artist, font, look=None):
         self.i = info
         self.look = {**DEFAULT_LOOK, **(look or {})}
+        self.sun_x = W // 2 if self.look.get('land') == 'city' else SUN_X
         self.sail = self.look['scene'] == 'sail'
-        self.tex, self.tex_far = ground_texture()
-        art = {'palms': draw_palm, 'pines': draw_pine, 'umbrellas': draw_umbrella, 'lamps': draw_lamp}[self.look['roadside']]
-        self.palms = [art(s) for s in (2, 7, 11)] if self.look['roadside'] in ('palms', 'pines') else [art(2)] * 3
+        self.land = self.look.get('land', 'beach')
+        self.tex, self.tex_far = ground_texture(self.land)
+        makers = {'palms': draw_palm, 'pines': draw_pine, 'umbrellas': draw_umbrella, 'lamps': draw_lamp,
+                  'tufts': draw_tuft, 'acacias': draw_acacia, 'cacti': draw_cactus, 'blocks': draw_block}
+        self.kinds = [k for k in (self.look['roadside'], self.look.get('extra'), None if self.land == 'city' else 'tufts') if k]
+        self.traffic = [draw_oncoming(c) for c in ('white', 'navy', 'red', 'yellow')] if not self.sail else []
+        self.palms = {k: [makers[k](q) for q in (2, 7, 11)] if k not in ('umbrellas', 'lamps') else [makers[k](2)] * 3 for k in self.kinds}
         self.skyline = draw_skyline() if self.look.get('skyline') else []
-        self.car = draw_boat() if self.sail else (draw_van if self.look['vehicle'] == 'van' else draw_car)(self.look['car'])
+        self.car = draw_boat() if self.sail else (draw_van if self.look['vehicle'] == 'van' else lambda c: draw_car(c, self.look.get('board', True)))(self.look['car'])
         self.lights = (300, 86, 374) if self.look['vehicle'] == 'van' else (280, 83, 377)   # row, left, right
         self.card = title_card(title, artist, font)
         self.big_card = title_card(title, artist, font, big=True)
@@ -507,10 +645,10 @@ class Scene:
         self.far_mix = np.clip((self.z - 14) / 26, 0, 1)[:, None, None].astype(np.float32)
         self.noise = tile_noise(512, 512, 1.0, 21, 1.2)
         self.clouds = tile_noise(256, 1024, 0.28, 34, 2.1)
-        self.sea_u = (x[None] - SUN_X) / (0.9 + self.dy[:, None] * 0.020) * 0.32
+        self.sea_u = (x[None] - self.sun_x) / (0.9 + self.dy[:, None] * 0.020) * 0.32
         self.sea_v = np.repeat((self.dy ** 0.62 * 11)[:, None], W, 1)
         self.sea_v = self.sea_v.astype(np.float32)
-        self.column = np.exp(-((x[None] - SUN_X) / (120 + self.dy[:, None] * 0.9)) ** 2).astype(np.float32)
+        self.column = np.exp(-((x[None] - self.sun_x) / (120 + self.dy[:, None] * 0.9)) ** 2).astype(np.float32)
         self.dither = np.random.default_rng(1).uniform(0, 1, (H, W, 1)).astype(np.float32)
         ridge = tile_noise(1, 4096, 1.0, 9, 1.5)[0]
         self.ridge = cv2.GaussianBlur(ridge[None], (0, 0), 14)[0]
@@ -543,7 +681,7 @@ class Scene:
         a = np.clip((n - 0.35) * 0.55, 0, 0.62) * np.clip(np.sin(np.pi * np.clip(y * 0.98 + 0.05, 0, 1)), 0, 1)[:, None]
         img += (self.tone("cloud", p) - img) * a[..., None]
         yy, xx = np.mgrid[0:h, 0:w].astype(np.float32) * q
-        r = np.hypot(xx - SUN_X, yy - sun_y)
+        r = np.hypot(xx - self.sun_x, yy - sun_y)
         glow = np.exp(-r / 210) * (0.62 + 0.26 * kick)
         img += (self.tone("sun", p) - img) * np.clip(glow, 0, 1)[..., None]
         return cv2.resize(img, (W, HY), interpolation=cv2.INTER_CUBIC)
@@ -553,6 +691,8 @@ class Scene:
         n, t = i["frames"], f / FPS
         p = f / max(1, n - 1)
         kick, bars = float(i["kick"][f]), i["bars"][f]
+        self.level = bars
+        part_name = next((n for a, n in reversed(i.get('sections', [])) if t >= a), '')
         beats = t * i["bpm"] / 60 + i["phase"]
         dist = beats * DASH
         curve = 190 * math.sin(beats * 2 * math.pi / 64)
@@ -575,20 +715,20 @@ class Scene:
         rad = SUN_R * (0.62 if self.look.get('moon') else 1) * (1 + 0.05 * kick)
         layer = np.zeros((HY, 760), np.uint8)
         viz = self.look['viz']
-        ox = SUN_X - 380
+        ox = self.sun_x - 380
         if viz == 'ring':                                     # two soft lines that ripple with the music
             ang = np.linspace(0, 2 * np.pi, 361)
             level = np.concatenate([bars, bars[::-1]])
             level = np.convolve(np.tile(level, 3), np.hanning(13)[1:-1] / np.hanning(13).sum(), 'same')[BANDS * 2:BANDS * 4 + 1]
             for gap, amp, wide in ((20, 80, 5), (38, 125, 3)):
                 r0 = rad + gap + amp * np.interp(ang / (2 * np.pi) * BANDS * 2, np.arange(BANDS * 2 + 1), level)
-                q = np.stack([SUN_X - ox + np.cos(ang + np.pi / 2) * r0, sun_y + np.sin(ang + np.pi / 2) * r0], 1)
+                q = np.stack([self.sun_x - ox + np.cos(ang + np.pi / 2) * r0, sun_y + np.sin(ang + np.pi / 2) * r0], 1)
                 cv2.polylines(layer, [(q * 16).astype(np.int32)], True, 190, wide, cv2.LINE_AA, 4)
         for k in range(BANDS * 2 if viz == 'rays' else 0):
             v = bars[k if k < BANDS else 2 * BANDS - 1 - k]
             a = math.pi / 2 + 2 * math.pi * (k + 0.5) / (BANDS * 2)
             r0, r1 = rad + 20, rad + 24 + 105 * float(v)
-            pts = [(int((SUN_X - ox + math.cos(a) * r) * 16), int((sun_y + math.sin(a) * r) * 16)) for r in (r0, r1)]
+            pts = [(int((self.sun_x - ox + math.cos(a) * r) * 16), int((sun_y + math.sin(a) * r) * 16)) for r in (r0, r1)]
             cv2.line(layer, pts[0], pts[1], 205, 6, cv2.LINE_AA, 4)
         cv2.circle(layer, (380 * 16, int(sun_y * 16)), int(rad * 16), 255, -1, cv2.LINE_AA, 4)
         part = sky[:, ox:ox + 760]
@@ -599,7 +739,8 @@ class Scene:
             for dx, dy, q in ((-0.35, -0.2, 0.2), (0.25, 0.3, 0.26), (0.3, -0.38, 0.13), (-0.2, 0.42, 0.12)):
                 cy = sun_y + dy * rad
                 if cy + q * rad < HY:
-                    cv2.circle(sky, (int((SUN_X + dx * rad) * 16), int(cy * 16)), int(q * rad * 16), (sunc * 0.9).tolist(), -1, cv2.LINE_AA, 4)
+                    cv2.circle(sky, (int((self.sun_x + dx * rad) * 16), int(cy * 16)), int(q * rad * 16), (sunc * 0.9).tolist(), -1, cv2.LINE_AA, 4)
+        self.sky_life(sky, t, beats, dark, part_name, kick)
         # --- distant hills on the land side
         low, shade = self.tone("low", p), self.tone("shade", p)
         for depth, height, mix in ((0.25, 74, 0.45), (0.5, 40, 0.68)):
@@ -608,15 +749,19 @@ class Scene:
             edge_x = W * 0.62 if self.sail else W * 0.50
             top = (np.clip((self.x - edge_x + depth * 260) / 620, 0, 1) ** 0.7
                    * (height + 17 * np.interp(xs, np.arange(4096), self.ridge)))
+            if self.land in ('savanna', 'desert'):
+                top = height * 0.8 + 21 * np.interp(xs, np.arange(4096), self.ridge)
+            elif self.land == 'city':
+                top = top * 0
             pts = np.stack([self.x, HY - np.maximum(top, 0)], 1)
             pts = np.vstack([pts, [[W, HY + 2], [0, HY + 2]]])
             cv2.fillPoly(sky, [(pts * 16).astype(np.int32)], (low * (1 - mix) + shade * mix).tolist(), cv2.LINE_AA, 4)
         # --- city lights: every building rises and falls with its own frequency
         for n_b, (bx, bw, base, wall, mast) in enumerate(self.skyline):
-            bx = bx + 900 + int(curve * 0.35 if not self.sail else 0)
+            bx = bx + (0 if self.land == 'city' else 900) + int(curve * 0.35 if not self.sail else 0)
             if bx < 0 or bx + bw > W:
                 continue
-            tall = min(400, int(base * min(1, 0.35 + n_b / 9) + 105 * float(bars[n_b * 7 % BANDS]) ** 1.0))
+            tall = min(400, int(base * (1 if self.land == 'city' else min(1, 0.35 + n_b / 9)) + 105 * float(bars[n_b * 7 % BANDS]) ** 1.0))
             face = low * 0.24 + shade * 0.76
             roi = sky[HY - tall:HY, bx:bx + bw]
             on = wall[:tall, :, None].astype(np.float32) / 255 * (0.25 + 0.75 * dark)
@@ -624,14 +769,17 @@ class Scene:
             if mast:
                 cv2.line(sky, (bx + bw // 2, HY - tall - 26), (bx + bw // 2, HY - tall), face.tolist(), 2, cv2.LINE_AA)
                 cv2.circle(sky, (bx + bw // 2, HY - tall - 27), 3, (255, 90, 90), -1, cv2.LINE_AA)
+        if self.land == 'beach' or self.sail:
+            self.horizon_boats(sky, t, self.tone('light', p) / 255, low)
         frame[:HY] = sky
 
         # --- road and sand
         light = self.tone("light", p) / 255
         if not self.sail:
             X = self.X0 - (curve * self.bend * self.unit)[:, None]
-            field = np.maximum(X - 12, 0)                         # repeat the scrub out to the hills
-            field = np.minimum(X, 12) + 3.5 - np.abs(field % 7 - 3.5)
+            side = X if self.land == 'beach' else np.abs(X)
+            field = np.maximum(side - 12, 0)                         # repeat the scrub out to the hills
+            field = np.minimum(side, 12) + 3.5 - np.abs(field % 7 - 3.5)
             mx = np.clip((field + 16) * 32 - 0.5, 0, 1022).astype(np.float32)
             my = np.repeat((((self.z + dist) % TEX_LEN) * 64)[:, None], W, 1).astype(np.float32)
             # the sharp texture is only seen close up, the soft one only far away
@@ -660,8 +808,16 @@ class Scene:
         glint = np.clip((wave - 0.75 + column * (1.15 + 0.35 * kick)) * 1.5, 0, 1) * (0.10 + 0.90 * column)
         sea = sea + (sunc - sea) * glint[..., None]
 
+        # --- our headlights on the tarmac after dark
+        night = float(np.clip(1.25 - light.mean() * 1.7, 0, 1)) if not self.sail else 0
+        if night > 0.05:
+            rows_ = slice(70, 330)
+            reach = np.clip((self.z[rows_] - 5.6) / 2.5, 0, 1) * np.exp(-self.z[rows_] / 15)
+            cone = np.exp(-((X[rows_] + 1.95) / (1.1 + self.z[rows_][:, None] * 0.075)) ** 2) * reach[:, None]
+            ground[rows_] += (cone * night * 1.05)[..., None].astype(np.float32) * np.array([255, 232, 186], np.float32) * (0.35 + ground[rows_] / 300)
+
         # --- what stands on the horizon shimmers in the water
-        if self.sail or self.skyline:
+        if self.sail or self.skyline and self.land == 'beach':
             deep_px = 190
             mirror_y = np.clip(HY - 2 - (self.dy[:deep_px] * 1.5 + g1[:deep_px, 0] * 0), 0, HY - 1)
             wob = g1[:deep_px] * (1 + self.dy[:deep_px, None] * 0.09)
@@ -673,6 +829,8 @@ class Scene:
         # --- shoreline: wet sand, water, foam rolling in every 8 beats
         if self.sail:
             ground = sea
+        elif self.land != 'beach':
+            full = ground
         else:
             roll = math.sin(beats * 2 * math.pi / 8)
             along = (self.z + dist)[:, None]
@@ -690,33 +848,63 @@ class Scene:
         ground = ground if self.sail else full
         frame[HY:] = np.clip(ground + self.dither[HY:], 0, 255).astype(np.uint8)
 
+        if self.look.get("rain"):                                 # wet tarmac mirrors the lights
+            wet_h = 330
+            y = np.clip(HY - 1 - self.dy[:wet_h] * 0.9 + g1[:wet_h, 0] * 0, 0, HY - 1)
+            wob = np.sin(self.dy[:wet_h] * 0.5 + dist * 2.2) * (1 + self.dy[:wet_h] * 0.03)
+            shine = cv2.remap(sky, np.clip(self.x[None] + wob[:, None], 0, W - 1).astype(np.float32),
+                              np.repeat(y[:, None], W, 1).astype(np.float32), cv2.INTER_LINEAR)
+            shine = cv2.blur(shine, (3, 25))
+            a = (0.55 * (1 - self.dy[:wet_h] / wet_h))[:, None, None]
+            roi = frame[HY:HY + wet_h]
+            roi[:] = (roi * (1 - a) + shine * a).astype(np.uint8)
+
         # --- palms, furthest first; the car sits among them by depth
         items = []
         rows = {"palms": ((6.6, 16, 3, 0), (-6.3, 32, 13, 1), (11.5, 16, 11, 2)),
                 "pines": ((7.2, 11, 3, 0), (11.5, 9, 8, 1), (17, 8, 5, 2), (-6.6, 48, 13, 1)),
                 "umbrellas": ((-7.0, 16, 5, 0), (-9.0, 16, 13, 1), (7.0, 32, 9, 2)),
-                "lamps": ((5.2, 24, 5, 0), (-5.2, 24, 17, 1))}[self.look["roadside"]]
-        for side, gap, off, kind in rows if not self.sail else ():
-            first = math.ceil((dist + 2.2 - off) / gap)
-            for k in range(first, first + int(230 / gap)):
-                z = off + k * gap - dist
-                jitter = math.sin(k * 12.9898 + kind * 7) * (0 if self.look['roadside'] == 'lamps' else 0.7)
-                items.append((z, side + jitter, (k * 7 + kind) % 3, k))
+                "lamps": ((5.2, 24, 5, 0), (-5.2, 24, 17, 1)),
+                "acacias": ((9.5, 27, 5, 0), (-10.5, 32, 19, 1), (20, 21, 11, 2), (-22, 23, 3, 0)),
+                "cacti": ((7.4, 19, 5, 0), (-7.8, 23, 13, 1), (15, 15, 9, 2), (-16, 17, 2, 0)),
+                "tufts": ((5.3, 5, 1, 0), (-5.2, 6, 3, 1), (8.4, 4, 2, 2), (-8.0, 7, 5, 0) if self.land != 'beach' else (9.6, 5, 3, 1)),
+                "blocks": ((11, 9, 3, 0), (-11, 9, 7, 1), (17.5, 9, 6, 2), (-17.5, 9, 1, 1))}
+        for what in self.kinds if not self.sail else ():
+            for side, gap, off, kind in rows[what]:
+                first = math.ceil((dist + 2.2 - off) / gap)
+                for k in range(first, first + int((230 if what != 'tufts' else 30) / gap)):
+                    z = off + k * gap - dist
+                    jitter = math.sin(k * 12.9898 + kind * 7) * (0 if what in ('lamps', 'blocks') else 0.7)
+                    items.append((z, side + jitter, (k * 7 + kind) % 3, k, what))
+        if self.traffic:
+            first = math.ceil((dist * 1.9 + 2.2 - 60) / 74)
+            for k in range(first, first + 3):
+                if (k * 2654435761 >> 5) % 5 < 3:                       # not every slot, so it feels natural
+                    items.append((60 + k * 74 - dist * 1.9, 0, 0, k, 'traffic'))
         items.sort(reverse=True)
         lit_c = self.tone("light", p) * np.array([0.52, 0.66, 0.46], np.float32)
         if self.sail:
             self.put_boat(frame, t, beats, kick, light)
         car_done = self.sail
-        for z, xw, kind, k in items:
+        for z, xw, kind, k, what in items:
             if not car_done and z < 5.2:
                 self.put_car(frame, curve, beats, kick, light, p)
                 car_done = True
-            self.put_palm(frame, z, xw, kind, k, curve, beats, shade, lit_c, low)
+            if what == 'traffic':
+                self.put_traffic(frame, z, k, curve, light, night)
+                continue
+            self.put_palm(frame, what, z, xw, kind, k, curve, beats, shade, lit_c, low)
         if not car_done:
             self.put_car(frame, curve, beats, kick, light, p)
 
         if mirror:
             frame = cv2.flip(frame, 1)
+        if self.look.get("rain"):
+            drops = np.random.default_rng(f)
+            streaks = np.zeros((H, W), np.uint8)
+            for x, y, q in zip(drops.uniform(-60, W, 230), drops.uniform(-90, H, 230), drops.uniform(0.4, 1, 230)):
+                cv2.line(streaks, (int(x), int(y)), (int(x + 13 * q), int(y + 74 * q)), int(46 * q), 1 + (q > 0.8), cv2.LINE_AA)
+            frame = cv2.add(frame, cv2.merge([streaks, streaks, streaks]))
         frame = cv2.multiply(frame, self.vignette, scale=1 / 255)
 
         # --- title, then fades at both ends
@@ -734,18 +922,21 @@ class Scene:
         a = card[rows, :, 3:].astype(np.float32) * (alpha / 255)
         frame[rows] = (frame[rows] * (1 - a) + card[rows, :, :3] * a).astype(np.uint8)
 
-    def put_palm(self, frame, z, xw, kind, k, curve, beats, shade, lit_c, haze_c):
-        tall = {'palms': (9.0, 1.4), 'pines': (9.5, 2.2), 'umbrellas': (3.6, 0.2), 'lamps': (7.0, 0)}[self.look['roadside']]
+    def put_palm(self, frame, what, z, xw, kind, k, curve, beats, shade, lit_c, haze_c):
+        tall = {'palms': (9.0, 1.4), 'pines': (9.5, 2.2), 'umbrellas': (3.6, 0.2), 'lamps': (7.0, 0),
+                'tufts': (0.62, 0.22), 'acacias': (8.5, 1.2), 'cacti': (4.6, 1.2), 'blocks': (19, 5)}[what]
         scale = FOCAL / z * (tall[0] + tall[1] * math.sin(k * 3.1)) / 1400
         base_x = W / 2 + xw * FOCAL / z + curve * (1 - math.exp(-z / 55))
         base_y = HY + CAM * FOCAL / z
         if scale * 1400 < 14:
             return
-        size, art = min(self.palms[kind], key=lambda l: abs(math.log(l[0] / min(scale * 1.15, 1))))
+        if what == 'tufts' and z > 30:
+            return
+        size, art = min(self.palms[what][kind], key=lambda l: abs(math.log(l[0] / min(scale * 1.15, 1))))
         s = scale / size
         ah, aw = art.shape[:2]
-        sway = {'palms': 0.030, 'pines': 0.008}.get(self.look['roadside'], 0) * math.sin(beats * math.pi / 2 + k)
-        flip = -1 if self.look['roadside'] == 'lamps' and xw < 0 else 1
+        sway = {'palms': 0.030, 'pines': 0.008, 'tufts': 0.05}.get(what, 0) * math.sin(beats * math.pi / 2 + k)
+        flip = -1 if what == 'lamps' and xw < 0 else 1
         m = np.array([[s * flip, -sway * s, base_x - flip * s * aw / 2 + sway * s * ah], [0, s, base_y - s * ah]], np.float32)
         x0 = max(0, int(base_x - s * aw / 2 - abs(sway) * s * ah) - 2)
         x1 = min(W, int(base_x + s * aw / 2 + abs(sway) * s * ah) + 2)
@@ -759,19 +950,25 @@ class Scene:
         near = np.clip((z - 2.2) / 1.2, 0, 1)                 # melt away as it passes the camera
         c0 = shade * (1 - fog) + haze_c * fog
         c1 = lit_c * (1 - fog) + haze_c * fog
-        if self.look["roadside"] == "umbrellas":
+        if what == "umbrellas":
             tint = lit_c / np.array([0.52, 0.66, 0.46], np.float32) / 255
             pair = [(238, 96, 92), (32, 150, 160), (246, 176, 60)][k % 3]
             c0 = np.array([255, 248, 232], np.float32) * tint * (1 - fog) + haze_c * fog
             c1 = np.array(pair, np.float32) * tint * (1 - fog) + haze_c * fog
             c0, c1 = (c0, c1) if k % 2 else (c0, c1)
-        elif self.look["roadside"] == "lamps":
+        elif what == "blocks":
+            glow = [(255, 206, 130), (255, 120, 190), (110, 210, 255), (255, 232, 190)][k * 5 % 4]
+            c0 = shade * 1.25 * (1 - fog) + haze_c * fog * 0.75
+            c1 = np.minimum(np.array(glow, np.float32) * (0.42 + 0.85 * float(self.level[k * 7 % BANDS])), 255) * (1 - fog * 0.5) + haze_c * fog * 0.5
+        elif what == "cacti":
+            c1 = lit_c * (1 - fog) + haze_c * fog
+        elif what == "lamps":
             c1 = np.array([255, 226, 160], np.float32)
         a = out[..., :1] * float(near) * min(1, (225 - z) / 40)
         roi = frame[y0:y1, x0:x1]
         roi[:] = (roi * (1 - a) + (c0 + (c1 - c0) * out[..., 1:]) * a).astype(np.uint8)
 
-        if self.look["roadside"] == "lamps" and z > 2.6:          # pool of warm light round each lamp
+        if what == "lamps" and z > 2.6:          # pool of warm light round each lamp
             gx, gy, gr = base_x - flip * scale * 209, base_y - scale * 1160, max(6, int(scale * 520))
             x0, y0 = int(gx) - gr, int(gy) - gr
             a0, a1, b0, b1 = max(0, y0), min(H, y0 + 2 * gr), max(0, x0), min(W, x0 + 2 * gr)
@@ -780,6 +977,91 @@ class Scene:
                 glow = np.clip(1 - np.sqrt(xx * xx + yy * yy) / gr, 0, 1) ** 2.6 * min(1, (225 - z) / 40) * 0.8
                 roi = frame[a0:a1, b0:b1]
                 roi[:] = np.clip(roi + glow[..., None] * np.array([255, 196, 110]), 0, 255).astype(np.uint8)
+
+    def sky_life(self, sky, t, beats, dark, part, kick):
+        """Birds by day; shooting stars by night, and fireworks when the drop lands."""
+        if dark < 0.35:
+            for flock in range(2):
+                t0 = t * (15 + 5 * flock) + flock * 1250
+                for n in range(6 - flock * 2):
+                    x = (t0 + n * 38 + 17 * math.sin(n * 2.4)) % (W + 400) - 200
+                    y = 235 + flock * 95 + abs(n - 2) * 15 + 9 * math.sin(t * 0.7 + n)
+                    flap = math.sin(t * 7.5 + n * 1.3) * 7
+                    size = 13 - flock * 4
+                    c = (self.tone("shade", 0.5) * 0.8 + 20).tolist()
+                    pts = np.array([[x - size, y - flap], [x - size * .4, y - 3 - flap * .2], [x, y], [x + size * .4, y - 3 - flap * .2], [x + size, y - flap]])
+                    cv2.polylines(sky, [(pts * 16).astype(np.int32)], False, c, 2, cv2.LINE_AA, 4)
+        else:
+            n = int(t // 7)
+            age = t % 7
+            if age < 0.8:
+                rng = np.random.default_rng(n + 40)
+                x, y = rng.uniform(300, W - 200), rng.uniform(30, 190)
+                for q in range(14):
+                    u = age / 0.8 - q * 0.02
+                    if 0 < u < 1:
+                        a = (1 - q / 14) * math.sin(math.pi * u) * min(1, dark * 1.5)
+                        p0 = (int(x - 330 * u), int(y + 130 * u))
+                        base = sky[min(HY - 1, p0[1]), int(np.clip(p0[0], 0, W - 1))].astype(float)
+                        cv2.line(sky, p0, (p0[0] + 7, p0[1] - 3), (base + (255 - base) * a).tolist(), 2, cv2.LINE_AA)
+        if part == "drop" and dark > 0.35:
+            layer = np.zeros((HY, W, 3), np.uint8)
+            for n in range(int(beats // 4) - 1, int(beats // 4) + 1):
+                age = (beats - n * 4) / 6.5
+                if not 0 <= age < 1:
+                    continue
+                rng = np.random.default_rng(n + 900)
+                cx, cy = rng.uniform(260, W - 260), rng.uniform(110, 300)
+                tint = np.array([(255, 190, 90), (255, 110, 170), (110, 210, 255), (170, 255, 190), (255, 240, 200)][n % 5], float)
+                reach = rng.uniform(120, 200) * (1 - (1 - age) ** 3)
+                for q in range(54):
+                    a = q * 2 * math.pi / 54 + rng.uniform(-.05, .05)
+                    v = rng.uniform(.55, 1)
+                    x1, y1 = cx + math.cos(a) * reach * v, cy + math.sin(a) * reach * v + 70 * age * age
+                    x0, y0 = cx + math.cos(a) * reach * v * .84, cy + math.sin(a) * reach * v * .84 + 62 * age * age
+                    cv2.line(layer, (int(x0 * 8), int(y0 * 8)), (int(x1 * 8), int(y1 * 8)), (tint * (1 - age) ** 1.3).tolist(), 2, cv2.LINE_AA, 3)
+            soft = cv2.GaussianBlur(cv2.resize(layer, (W // 4, HY // 4), interpolation=cv2.INTER_AREA), (0, 0), 3)
+            cv2.add(sky, layer, dst=sky)
+            cv2.add(sky, cv2.convertScaleAbs(cv2.resize(soft, (W, HY)), alpha=1.5), dst=sky)
+
+    def horizon_boats(self, sky, t, light, low):
+        """Small sails far out on the water."""
+        for n, (x0, size, v) in enumerate(((120, 25, 2.2), (330, 15, -1.3), (800, 19, 1.6)) if not self.sail else ((90, 17, 1.8), (420, 25, -1.6), (760, 14, 1.2))):
+            x = (x0 + v * t) % (W * 0.48)
+            sail = np.array([255, 246, 230]) * light * 0.8 + low * 0.2
+            hull = np.array([60, 60, 84]) * light * 0.7 + low * 0.3
+            bob = math.sin(t * 0.9 + n * 2) * 0.8
+            tri = np.array([[x, HY - 4 - size * 2.1 + bob], [x, HY - 5 + bob], [x + size * .95, HY - 5 + bob]])
+            jib = np.array([[x - 2, HY - 4 - size * 1.8 + bob], [x - 2, HY - 5 + bob], [x - size * .6, HY - 5 + bob]])
+            for shape, c in ((tri, sail), (jib, sail * 0.88)):
+                cv2.fillPoly(sky, [(shape * 16).astype(np.int32)], c.tolist(), cv2.LINE_AA, 4)
+            hl = np.array([[x - size * .8, HY - 4 + bob], [x + size * 1.1, HY - 4 + bob], [x + size * .8, HY], [x - size * .5, HY]])
+            cv2.fillPoly(sky, [(hl * 16).astype(np.int32)], hull.tolist(), cv2.LINE_AA, 4)
+
+    def put_traffic(self, frame, z, n, curve, light, night):
+        art = self.traffic[n % 4]
+        s = FOCAL / z * 3.3 / 400
+        cx = W / 2 + 1.95 * FOCAL / z + curve * (1 - math.exp(-z / 55))
+        by = HY + CAM * FOCAL / z
+        w, h = int(400 * s), int(300 * s)
+        if w < 4:
+            return
+        x0, y0 = int(cx - w / 2), int(by - h)
+        a0, a1, b0, b1 = max(0, y0), min(H, y0 + h), max(0, x0), min(W, x0 + w)
+        if a1 > a0 and b1 > b0:
+            pic = cv2.resize(art, (w, h), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_LINEAR)[a0 - y0:a1 - y0, b0 - x0:b1 - x0].astype(np.float32)
+            a = pic[..., 3:] / 255 * float(np.clip((z - 2.2) / 0.8, 0, 1)) * min(1, (200 - z) / 40)
+            roi = frame[a0:a1, b0:b1]
+            roi[:] = (roi * (1 - a) + pic[..., :3] * (0.14 + 0.86 * light) * a).astype(np.uint8)
+        for side in (-1, 1):
+            gx, gy, gr = cx + side * 120 * s, by - h + 190 * s, int(max(5, (60 + 130 * night) * s + 5 * night))
+            p0, q0 = int(gy) - gr, int(gx) - gr
+            a0, a1, b0, b1 = max(0, p0), min(H, p0 + 2 * gr), max(0, q0), min(W, q0 + 2 * gr)
+            if a1 > a0 and b1 > b0:
+                yy, xx = np.ogrid[a0 - gy:a1 - gy, b0 - gx:b1 - gx]
+                glow = np.clip(1 - np.sqrt(xx * xx + yy * yy) / gr, 0, 1) ** 2.4 * (0.35 + 0.65 * night) * float(np.clip((z - 2.2) / 0.8, 0, 1))
+                roi = frame[a0:a1, b0:b1]
+                roi[:] = np.clip(roi + glow[..., None] * np.array([255, 240, 205]), 0, 255).astype(np.uint8)
 
     def put_boat(self, frame, t, beats, kick, light):
         h, w = self.car.shape[:2]
@@ -886,7 +1168,8 @@ def details(title, artist, bpm, entry=None):
     name = f"{artist} - {title}" if artist else title
     entry = entry or {}
     line = entry.get("description", "Windows down, sea on one side, sun going down.")
-    tags = ["house music", "beach house", "summer house", "driving music", "instrumental", "visualizer"]
+    tags = ["driving music", "instrumental", "visualizer"] if (entry.get("seed", 0) > 2000) else [
+        "house music", "beach house", "summer house", "driving music", "instrumental", "visualizer"]
     tags = list(dict.fromkeys(entry.get("tags", []) + tags + ([artist] if artist else [])))
     hashes = " ".join("#" + t.replace(" ", "") for t in tags[:3])
     return dict(title=f"{name} (Official Visualizer)", tags=tags,
@@ -898,6 +1181,11 @@ def make(song, title, artist, font, out_dir, workers, quality, preview, entry=No
     info = analyse(load_audio(song))
     if entry:                                    # our own track: the tempo is known exactly
         info.update(bpm=float(entry['music']['bpm']), phase=0.0)
+        at, marks = 0.0, []
+        for name, bars_ in entry['music'].get('plan', []):
+            marks.append((at, name))
+            at += bars_ * 240 / entry['music']['bpm']
+        info['sections'] = marks
     print(f"  {info['frames'] / FPS:.0f} seconds, about {info['bpm']:.0f} BPM", flush=True)
     folder = Path(out_dir) / slug(title)
     folder.mkdir(parents=True, exist_ok=True)
