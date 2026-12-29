@@ -26,6 +26,6 @@ The goal is a channel YouTube will accept for monetization. Its policy excludes 
 `make_calm.py` (no drums: water, snow, shore), `make_set.py island`, `make_scenery.py --small --fit 94 --open <clip>` and `make_scenery_short.py` were used for Falling Water, Thin Air, Clear Water and Last Sun. The clips are not in this repository, so a scheduled run can't use them; it makes drawn videos as above.
 `suno_songs.json` lists sung songs drafted on Suno's free plan. They must not be used until they have been made again on a paid plan and downloaded through Suno.
 
-## Genres (set by the channel owner, 29 Dec 2026)
+## The sound (set by the channel owner, 29 Dec 2026)
 
-Make music of all genres, not mainly house. Before choosing, look at the last six songs in `catalog.json` and pick a genre that none of them used: for example soul, funk, reggae, hip hop beats, synthwave, rock, jazz, folk, Latin, cinematic, ambient, drum and bass. House is fine now and then, no more than one song in five. Add new instruments or drum patterns to `make_track.py` when a genre needs them, so it really sounds like that genre. Titles, tags and scenes should fit the genre too.
+Music to dance to: hypnotic and repetitive, a steady catchy beat, a deep groovy bassline, warm, sexy and uplifting, soulful with a gospel feel. This replaces "all genres". Vary the tempo, chords, instruments and scene from one song to the next so no two sound alike. Titles are about a feeling (love, night, moving, rising), never about an object or a little story.

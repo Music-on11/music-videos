@@ -1,6 +1,30 @@
 {
  "note": "Original songs drafted on Suno's free plan on 28 Dec 2026. Free versions can't be used on the channel: make each again on a paid plan and download it through Suno.",
- "songs": [
+ "sound": "soulful gospel deep house: hypnotic, repetitive, deep groovy bass, warm, sexy, uplifting; lyrics about feelings, short repeated hooks, no objects or stories (owner, 29 Dec 2026). Pro plan active, model v6.1.",
+ "new": [
+  {
+   "title": "Take Me Higher Still",
+   "ids": [
+    "4a526c3b-9586-4a0f-a4c7-61d435e592ca",
+    "d34ddc59-9097-4848-a865-891a4b8eab4c"
+   ]
+  },
+  {
+   "title": "Closer to the Feeling",
+   "ids": [
+    "fa91641d-b6f1-4716-af19-3fe3998e8e4f",
+    "f16c37fa-1fb7-403d-a556-3ace87b045fa"
+   ]
+  },
+  {
+   "title": "Love Is the Rhythm",
+   "ids": [
+    "5b1c5d9f-0123-4f46-9362-008a7c1507bd",
+    "5137da17-e65a-488d-843e-8bdd32ab38ba"
+   ]
+  }
+ ],
+ "rejected_by_owner": [
   {
    "title": "Stay for One More",
    "mix": "beach",
