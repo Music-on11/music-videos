@@ -55,10 +55,10 @@ class Short:
     def __init__(self, info, entry):
         go_vertical()
         look = {**mv.DEFAULT_LOOK, **entry["look"]}
-        self.scene = mv.Scene(info, entry["title"], "", None, entry["look"])
+        self.scene = mv.scene_for(info, entry["title"], "", None, entry["look"])
         h = HOOKS[entry["title"]]
         self.card = text_card(h["hook"], entry["title"], h["genre"])
-        middle = 905 if look["scene"] == "sail" else 840 if look.get("land") == "city" else 750
+        middle = 960 if look["scene"] == "train" else 905 if look["scene"] == "sail" else 840 if look.get("land") == "city" else 750
         self.left = (mv.W - middle if look.get("mirror") else middle) - WIDE // 2
 
     def draw(self, f):
@@ -95,7 +95,7 @@ def prepare(song, entry):
     info = mv.analyse(mv.load_audio(song))
     info.update(bpm=float(m["bpm"]), phase=0.0, sections=marks)
     start = next(a for a, n in marks if n == "drop")
-    return info, start, (12 if m["bpm"] > 104 else 8) * bar      # whole bars, so it loops cleanly
+    return info, start, (16 if m["bpm"] > 150 else 12 if m["bpm"] > 104 else 8) * bar      # whole bars, so it loops cleanly
 
 
 def main():

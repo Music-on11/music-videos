@@ -138,6 +138,9 @@ SKIES = {   # the same eight colours at each time of day, then how starry it is
     "savanna":   [(86, 150, 196), (244, 198, 132), (255, 224, 150), (120, 130, 120), (255, 246, 208), (255, 234, 200), (58, 44, 36), (255, 240, 214), 0],
     "neon":      [(16, 12, 50), (74, 30, 110), (214, 70, 150), (30, 24, 72), (240, 236, 255), (112, 94, 160), (10, 8, 30), (110, 56, 138), .6],
     "crimson":   [(16, 6, 18), (84, 12, 30), (206, 40, 44), (40, 12, 26), (255, 226, 206), (140, 88, 100), (12, 5, 14), (112, 24, 40), .5],
+    "snowfall":  [(84, 98, 140), (142, 148, 184), (226, 204, 204), (120, 132, 160), (255, 226, 206), (204, 212, 234), (40, 50, 78), (176, 180, 208), 0],
+    "snowdusk":  [(26, 34, 82), (62, 66, 126), (150, 122, 164), (40, 50, 90), (255, 206, 190), (128, 142, 194), (18, 24, 52), (86, 90, 146), .3],
+    "polar":     [(3, 8, 26), (6, 22, 46), (18, 58, 74), (4, 16, 32), (230, 250, 240), (86, 118, 146), (5, 11, 24), (20, 50, 70), 1],
     "deepnight": [(5, 8, 28), (16, 24, 64), (48, 52, 106), (9, 16, 46), (246, 242, 236), (70, 78, 130), (5, 6, 20), (44, 50, 100), 1],
 }
 CARS = {"coral": ((238, 98, 84), (186, 62, 68)), "teal": ((38, 158, 160), (20, 108, 120)), "violet": ((150, 104, 214), (100, 66, 160)),
@@ -1138,10 +1141,17 @@ class Scene:
 
 # ---------------------------------------------------------------- rendering
 
+def scene_for(info, title, artist, font, look=None):
+    if (look or {}).get("scene") == "train":
+        from train_scene import TrainScene
+        return TrainScene(info, title, artist, font, look)
+    return Scene(info, title, artist, font, look)
+
+
 def render_part(job):
     args, start, stop, out, quality, say = job
     cv2.setNumThreads(1)
-    scene = Scene(*args)
+    scene = scene_for(*args)
     tmp = out.with_name("tmp_" + out.name)
     enc = subprocess.Popen(
         [ffmpeg_path(), "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
@@ -1191,13 +1201,13 @@ def make(song, title, artist, font, out_dir, workers, quality, preview, entry=No
     folder.mkdir(parents=True, exist_ok=True)
     args = (info, title, artist, font, (entry or {}).get('look'))
     if preview:
-        scene = Scene(*args)
+        scene = scene_for(*args)
         shots = [scene.draw(int(info["frames"] * q)) for q in (0.12, 0.38, 0.65, 0.9)]
         sheet = np.vstack([np.hstack(shots[:2]), np.hstack(shots[2:])])
         Image.fromarray(cv2.resize(sheet, (W, H), interpolation=cv2.INTER_AREA)).save(folder / "preview.jpg", quality=92)
         print(f"  Saved {folder / 'preview.jpg'}")
         return
-    Image.fromarray(Scene(*args).thumbnail()).save(folder / "thumbnail.jpg", quality=92)
+    Image.fromarray(scene_for(*args).thumbnail()).save(folder / "thumbnail.jpg", quality=92)
     info_text = details(title, artist, entry["music"]["bpm"] if entry else info["bpm"], entry)
     (folder / "youtube.json").write_text(json.dumps(info_text, indent=1), encoding="utf-8")
     (folder / "youtube details.txt").write_text(

@@ -1351,5 +1351,93 @@
    "viz": "rays"
   },
   "youtube_title": "Sunset Drive by the Sea | Beach House (Coast Road)"
+ },
+ {
+  "title": "Carriage Nine",
+  "seed": 2707,
+  "description": "A window seat on a night train. It snows all the way to the tunnel, and on the other side the sky is clear and the northern lights are out.",
+  "tags": [
+   "liquid drum and bass",
+   "drum and bass",
+   "northern lights"
+  ],
+  "music": {
+   "bpm": 174,
+   "key": 5,
+   "chords": [
+    5,
+    3,
+    0,
+    2
+   ],
+   "hold": 2,
+   "drums": "dnb",
+   "bass": "reese",
+   "bass_sound": "reese",
+   "keys": "rhodes",
+   "lead": "bell",
+   "range": 77,
+   "plan": [
+    [
+     "intro",
+     8
+    ],
+    [
+     "groove",
+     16
+    ],
+    [
+     "hook",
+     16
+    ],
+    [
+     "verse",
+     8
+    ],
+    [
+     "break",
+     8
+    ],
+    [
+     "build",
+     4
+    ],
+    [
+     "drop",
+     32
+    ],
+    [
+     "outro",
+     12
+    ]
+   ],
+   "swing": 0.04,
+   "pump": 0.38,
+   "kick": 15,
+   "rails": 1.0,
+   "tunnel": 0.9,
+   "room": 3.0,
+   "waves": 0.5,
+   "air": [
+    70,
+    650
+   ],
+   "wave": 11,
+   "mix": {
+    "drum": 1.55,
+    "bass": 1.1,
+    "arp": 1.1,
+    "fx": 1.2
+   }
+  },
+  "look": {
+   "scene": "train",
+   "times": [
+    "snowfall",
+    "snowdusk",
+    "polar"
+   ]
+  },
+  "youtube_title": "Night Train to the Northern Lights | Liquid Drum and Bass (Carriage Nine)"
  }
 ]
