@@ -1,6 +1,6 @@
 {
  "note": "Original songs drafted on Suno's free plan on 28 Dec 2026. Free versions can't be used on the channel: make each again on a paid plan and download it through Suno.",
- "sound": "soulful gospel deep house: hypnotic, repetitive, deep groovy bass, warm, sexy, uplifting; lyrics about feelings, short repeated hooks, no objects or stories (owner, 29 Dec 2026). Pro plan active, model v6.1.",
+ "sound": "banging tech house 128-130 BPM, deep rolling bassline, soulful gospel lead, Balkan women's voices in the build-ups, heavy drops; feelings only, no objects or stories (owner, 29 Dec 2026). Reference: Take Me Higher Still, Mix A.",
  "new": [
   {
    "title": "Take Me Higher Still",
@@ -21,6 +21,20 @@
    "ids": [
     "5b1c5d9f-0123-4f46-9362-008a7c1507bd",
     "5137da17-e65a-488d-843e-8bdd32ab38ba"
+   ]
+  },
+  {
+   "title": "Don't Let the Night Go",
+   "ids": [
+    "6aec46cd-0d27-4a16-b7f8-0a2bbc39fb2d",
+    "7df3df59-c961-4211-b21d-93801fac4149"
+   ]
+  },
+  {
+   "title": "Love Burning",
+   "ids": [
+    "776ad4da-eeee-4177-9276-01420aa88783",
+    "1602fab3-ee3c-4c08-9593-329f1ab38ff8"
    ]
   }
  ],
@@ -96,6 +110,14 @@
    "mix": "soul, own video",
    "keep": "83d71d61-f808-4f51-93fd-1f63c50946cb",
    "fix": "choose between both versions"
+  }
+ ],
+ "published": [
+  {
+   "title": "Take Me Higher Still (Mix A)",
+   "id": "254d8a92-7f50-4264-aa0a-bbfcb9c92217",
+   "sequence": "cmp_01a2c191-4b5c-7a61-95b0-e0c4d0b78916",
+   "youtube": "private, 30 Dec 00:10"
   }
  ]
 }
