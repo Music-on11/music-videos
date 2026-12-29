@@ -42,6 +42,18 @@
    "mix": "beach",
    "keep": "0590473e-9a24-465a-88fb-9d944c120519",
    "fix": "none; exactly 116 BPM"
+  },
+  {
+   "title": "Dust on the Dancefloor",
+   "mix": "beach / afro house",
+   "keep": "d39a3e1f-fbfe-4c78-882e-0bc36e48db5d",
+   "fix": "none; version 1 lost the last words"
+  },
+  {
+   "title": "Carry the Fire Down",
+   "mix": "beach / afro house",
+   "keep": "6daaad06-188f-4eb5-9693-aae2dc0910f1",
+   "fix": "ask for stronger, more organic percussion; version 2 may lose its last word"
   }
  ]
 }
