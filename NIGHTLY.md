@@ -39,3 +39,5 @@ Music to dance to: hypnotic and repetitive, a steady catchy beat, a deep groovy 
 **Owner rule, 30 Dec 2026: no AI-made pictures or video in any video from now on. Real clips only.** The music is still Suno, so keep the AI label on where YouTube asks for it.
 - Metricool Free currently allows only 4 YouTube posts a month (all used), so uploads are by hand until that changes.
 - `suno_video/club/night.py`: nightlife-only cut (clubs and dancing; owner asked for no mountains or fire in Take Me Higher Still). Picks the longest-unseen moment for each shot and softens strobes.
+- Never show the DJ face (owner, 30 Dec): only hands on decks or back of head.
+- `suno_video/club/shorts.py`: three upright Shorts with the sung words on screen.
