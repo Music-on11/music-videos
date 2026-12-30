@@ -35,3 +35,6 @@ Music to dance to: hypnotic and repetitive, a steady catchy beat, a deep groovy 
 - `suno_video/night.py` cuts real clips to a song's bars (`an.json` is Suno's beat analysis); `flash.py` checks for harsh flashing (keep at or under 6 swings a second).
 - Mixkit: check each clip's page. Restricted Licence clips are personal use only, never on the channel.
 - Do not use the two Pixabay club clips 1257 and 1258: they show a named DJ and a club logo.
+
+**Owner rule, 30 Dec 2026: no AI-made pictures or video in any video from now on. Real clips only.** The music is still Suno, so keep the AI label on where YouTube asks for it.
+- Metricool Free currently allows only 4 YouTube posts a month (all used), so uploads are by hand until that changes.
