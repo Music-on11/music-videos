@@ -29,3 +29,9 @@ The goal is a channel YouTube will accept for monetization. Its policy excludes 
 ## The sound (set by the channel owner, 29 Dec 2026)
 
 Music to dance to: hypnotic and repetitive, a steady catchy beat, a deep groovy bassline, warm, sexy and uplifting, soulful with a gospel feel. This replaces "all genres". Vary the tempo, chords, instruments and scene from one song to the next so no two sound alike. Titles are about a feeling (love, night, moving, rising), never about an object or a little story.
+
+## Real footage cut (30 Dec 2026)
+
+- `suno_video/night.py` cuts real clips to a song's bars (`an.json` is Suno's beat analysis); `flash.py` checks for harsh flashing (keep at or under 6 swings a second).
+- Mixkit: check each clip's page. Restricted Licence clips are personal use only, never on the channel.
+- Do not use the two Pixabay club clips 1257 and 1258: they show a named DJ and a club logo.
