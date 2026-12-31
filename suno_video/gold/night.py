@@ -89,7 +89,7 @@ two('r'); W['end']=('rain',54,1,.5,.5,1,0); P.append((110,len(d),'end'))
 def gold(k):
     """how strongly the picture is toned to gold: verses most, drops keep the club colours"""
     a,_,w=P[k]; c=W[w][0]
-    g=.12 if 36<=a<48 or 76<=a<96 else .4 if 25<=a<36 or 65<=a<76 else .62
+    g=.12 if 36<=a<48 or 84<=a<96 else .4 if 25<=a<36 or 65<=a<84 else .62
     return min(g,.25) if c=='rain' else g
 TONE="split[_a][_b];[_b]hue=s=0,format=gbrp,curves=r='0/0.03 0.25/0.5 0.6/0.92 1/1':g='0/0.01 0.25/0.31 0.6/0.7 1/0.95':b='0/0.02 0.4/0.12 1/0.6'[_g];[_a][_g]blend=all_mode=normal:all_opacity=%.2f"
 def tone(g): return (',eq=gamma=1.3:contrast=1.06' if g>.3 else ',eq=gamma=1.08')+',format=gbrp,'+TONE%(1-g)
