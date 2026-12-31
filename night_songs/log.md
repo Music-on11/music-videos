@@ -60,3 +60,22 @@ Next ideas: Brother with 128 BPM, an explosive drop and faster build; Can't Sit 
 Lessons: funny, true-to-life story lines (Your ex is here / My ex is too) are what the checker remembers. Remaking a good song does not add
 the odd signature: Suno ignores it. Unusual instruments get ignored on busy styles; "oh-dela" worked because it was SUNG in the lyrics.
 So next: put the odd sound in the LYRICS as syllables, and write more gossip-style stories. Try slower or different grooves too (not only 128 house).
+
+## Session 3 (21:40, about 50 credits)
+Research: 2026 UK hits pair a sung top line with spoken word underneath (Good Girl); medium syncopation plus strong bass = most urge to dance;
+TikTok trend of dead face then snapping into a dance; testing hooks by repetition. Slow and sad scored badly.
+| I Just Stand Here A | a95d4379-f08c-4587-84ab-592c796ff5ee | 8 7 8 7 7 6 8 8 | 59 | sticky "hey-la" chant |
+| I Just Stand Here B | abf4449f-2730-4ead-a1ea-c3342a89557e | 7 5 8 6 5 7 7 7 | 52 | |
+| I Just Stand Here v2 A | bd4a8234-5fc9-4f84-bbe9-95bd312ff6e2 | checker failed | - | |
+| I Just Stand Here v2 B | 3f44b49e-1171-451c-afdc-6df4195e37cc | 7 6 8 6 6 5 7 7 | 52 | |
+| 3:47 (pick up) A | ccb04fbd-310b-4eb6-84fd-4d8088decb3b | 7 5 6 7 4 4 5 7 | 45 | too soft |
+| 3:47 B | 420ff37d-7969-4cc2-b47d-528c9e7213b2 | 6 5 6 6 4 4 5 7 | 43 | too soft |
+| Deset v1 A | 1eac0678-897f-40a0-8798-f7bdd9e10499 | 8 8 7 7 6 5 8 7 | 56 | numbers clear |
+| Deset v1 B | 43bd1b62-c3a7-4389-9b99-615fec522854 | 8 8 8 7 8 6 8 7 | 60 | |
+| Deset v2 wild A | 70e8c6de-24a7-41fe-b927-a51e42300f05 | 8 7 8 7 7 6 8 7 | 58 | |
+| Deset v2 wild B | a4d7ada5-f7a6-42ea-8692-95613b1cf78d | 7 6 7 6 6 5 7 7 | 51 | |
+| Deset v6.1 A | a5cf6960-c9ce-4e87-8b95-c06223f2c244 | 8 8 7 7 8 6 8 8 | 60 | |
+| **Deset v6.1 B** | 12af663f-968c-4670-969c-74e682175621 | 8 8 7 7 8 6 9 8 | **61** | overall 8, punch 9, JOINT BEST. Counts to ten in Serbian, drop on DESET |
+
+Next for Deset: the checker says the count is "more device than melody", so give the gang a real TUNE to sing in the drop (sung syllables in the
+lyrics), keep v6.1 and everything else. Ask a Serbian speaker to check the numbers.
