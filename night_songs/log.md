@@ -42,3 +42,21 @@ Checker noise is about +/-2 points out of 80, so small gaps mean nothing.
 | Brother B | 1781bb43-a1a2-4257-b28a-c59e5ec91d99 | 7 7 7 7 6 6 7 8 | 55 | |
 
 Next ideas: Brother with 128 BPM, an explosive drop and faster build; Can't Sit Down with the "oh-dela" style men's harmony as its odd signature.
+
+## Session 2 (19:20, about 60 credits)
+| Brother big drop A | 3d0bee8f-a551-4fd5-bb57-10ac6747a65e | 8 7 8 7 7 6 7 8 | 58 | louder but more ordinary than the original |
+| Brother big drop B | fa2911e3-6ec6-4b28-a667-55bbcbba3f15 | 8 7 8 7 7 6 8 8 | 59 | |
+| Bad Idea yodel A | 79b9cbd6-3ea1-4bf4-982c-dbd341e3bf6c | 7 8 6 5 5 6 7 7 | 51 | yodel ignored |
+| Bad Idea yodel B | 22b08d53-4f3d-4e10-8ac8-9f17b1662fd3 | 7 5 8 6 5 6 5 7 | 49 | opening line praised |
+| Bad Idea scat A | b0527f6c-c159-4763-b6fd-d2225934f58f | 8 7 8 7 7 6 8 8 | 59 | |
+| **Bad Idea scat B** | bcd29506-f916-4044-8b54-1ae5c23da58d | 8 7 8 7 8 6 8 8 | **60** | male, great story, top 3 |
+| Fuera flamenco A | d2b90b10-c153-4dea-9068-9bd644d2aeec | 7 7 7 7 6 5 7 8 | 54 | went reggaeton |
+| Fuera flamenco B | fba58893-0665-478e-9971-e4f0cdd576f4 | 8 7 7 7 8 6 7 7 | 57 | |
+| Can't Sit Down + men (remake) A | 6f935473-b7f6-4816-9205-4b5afdb77202 | 8 7 8 7 7 6 8 8 | 59 | men not noticed |
+| Can't Sit Down + men (remake) B | 206f23ed-6f06-4665-89b6-a1e5ae6fbba7 | 8 7 7 7 7 5 7 6 | 54 | clipping |
+| **Bad Idea remake A** | 810196a1-7c68-4604-a59b-d8da6e1688c0 | 8 8 8 7 7 5 9 8 | **60** | punch 9 |
+| Bad Idea remake B | 59ec1fc6-afcf-421f-b7bc-72c938a03283 | checker failed | - | |
+
+Lessons: funny, true-to-life story lines (Your ex is here / My ex is too) are what the checker remembers. Remaking a good song does not add
+the odd signature: Suno ignores it. Unusual instruments get ignored on busy styles; "oh-dela" worked because it was SUNG in the lyrics.
+So next: put the odd sound in the LYRICS as syllables, and write more gossip-style stories. Try slower or different grooves too (not only 128 house).
