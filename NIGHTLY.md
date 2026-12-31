@@ -41,3 +41,5 @@ Music to dance to: hypnotic and repetitive, a steady catchy beat, a deep groovy 
 - `suno_video/club/night.py`: nightlife-only cut (clubs and dancing; owner asked for no mountains or fire in Take Me Higher Still). Picks the longest-unseen moment for each shot and softens strobes.
 - Never show the DJ face (owner, 30 Dec): only hands on decks or back of head.
 - `suno_video/club/shorts.py`: three upright Shorts with the sung words on screen.
+- `suno_video/gold/`: "Into the Gold" (real clips, gold look in verses, full colour in drops) and its Shorts.
+- Lyrics rule (owner, 31 Dec): never write songs about the title or an object; real feelings between people; not generic.
