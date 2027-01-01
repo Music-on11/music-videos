@@ -120,3 +120,9 @@ TOP 3 by average: Deset BRASS A 62.3 (3 goes), Who Invited You DOORMAN A 60.7 (3
 Gaps are smaller than the checker's noise. Nothing reached 9/10 overall; best single overall was 8.
 Lessons: the "Excuse me, sir... who invited you?" line got picked out as the best bit in nearly every version and gave the only two hook 9s of the night.
 A line people can act out or film beats a clever sound. Bass weight needs asking for; real folk instruments thinned the mix.
+
+## Final check (07:30, no credits, 1,920 left)
+Can't Sit Down + sung hook A re-score 60 (8 8 8 8 7 6 8 7), average 60.3 over 3.
+Who Invited You DOORMAN A: no garbling, clean ending, not an obvious copy (about 85% sure). PICK: clean, in English, best hook line, easiest to film.
+Can't Sit Down + sung hook A: no garbling, clean ending, not an obvious copy (medium confidence).
+Deset BRASS A: clean ending, but the second count (1:04-1:11) is a bit garbled, and one check called its tune familiar.
