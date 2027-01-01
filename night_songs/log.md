@@ -79,3 +79,23 @@ TikTok trend of dead face then snapping into a dance; testing hooks by repetitio
 
 Next for Deset: the checker says the count is "more device than melody", so give the gang a real TUNE to sing in the drop (sung syllables in the
 lyrics), keep v6.1 and everything else. Ask a Serbian speaker to check the numbers.
+
+## Session 4 (00:40, 50 credits, 1,990 left)
+| Deset + sung tune (v6.1) A | de9734d7-4842-49f4-b1b2-ca261bbe8017 | 8 7 8 6 8 7 8 7 | 59 | thin lead voice |
+| Deset + sung tune B | 102bd7aa-b508-4022-8596-c078800f3653 | 7 6 8 7 6 5 7 7 | 53 | |
+| Can't Sit Down + sung hook A | 8b009607-3b79-4e73-98e6-9e94f908489d | 9 8 8 7 8 6 8 8 | 62 | re-score 59, average 60.5 |
+| Can't Sit Down + sung hook B | f690757e-4927-40d1-87f3-659ace7f4339 | 8 6 7 7 7 5 8 8 | 56 | |
+| Can't Sit Down gossip verses A | f13a4743-e6b6-43cf-bf86-c30526ce3c02 | 8 7 8 7 8 7 8 7 | 60 | |
+| Can't Sit Down gossip verses B | e58228ce-b886-4544-a1f9-562cb45e2d84 | 8 7 7 7 7 6 8 8 | 58 | |
+| **Deset BRASS (wild) A** | ed9bfda3-0e7d-484f-b4cf-8e9137c2b5f5 | 8 8 8 7 8 8 9 9 | **65** | re-scores 62 and 60, average 62.3. NEW BEST. 2:16 long, 128 BPM |
+| Deset BRASS B | a93ae450-5804-4dfa-b743-377e4749a68c | 7 6 6 5 5 4 6 5 | 44 | no |
+| Deset more words A | 50678623-1c9f-48c0-b0e2-c409d222306d | 8 5 8 6 7 8 7 5 | 54 | distinct 8 but thin and crowded |
+| Deset more words B | e09adf3f-5da7-49dd-ac66-e92dbe83f784 | 7 5 8 7 6 7 7 7 | 54 | |
+
+Same-question averages: Deset BRASS A 62.3 (3 goes: 65 62 60); Can't Sit Down + sung hook A 60.5 (2: 62 59);
+Can't Sit Down WILD B 59 (3: 61 62 54); Deset v6.1 B 57.3 (3: 61 54 57); Brother A 51.5 (2: 61 42, DROPPED, first score was luck).
+Told to "be harsh": Deset BRASS A 48, Can't Sit Down WILD B 58, sung hook A 50. So the lead is NOT certain.
+One harsh answer said the Deset BRASS drop melody feels "conspicuously familiar": check before release.
+
+Lessons: one score can be off by up to 10 or more; score any favourite 3 times. Brass that answers the men gave the first distinctiveness of 8.
+More words in the drop made it crowded and weaker: keep the drop simple.
