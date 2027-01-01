@@ -99,3 +99,24 @@ One harsh answer said the Deset BRASS drop melody feels "conspicuously familiar"
 
 Lessons: one score can be off by up to 10 or more; score any favourite 3 times. Brass that answers the men gave the first distinctiveness of 8.
 More words in the drop made it crowded and weaker: keep the drop simple.
+
+## Session 5 (03:40, 70 credits, about 1,920 left)
+| Nobody Move A | 12d0d294-458a-4d91-9ed4-04f0f9431f45 | 8 8 7 7 6 5 8 8 | 57 | freeze idea came out flat |
+| Nobody Move B | d2253115-0fee-44ee-b333-02d25e61e3c1 | 8 7 6 7 6 4 8 8 | 54 | |
+| Who Invited You doo-wop A | 5ba3668a-f086-4dd0-a729-bc1fae225ce8 | 8 7 8 7 7 6 8 8 | 59 | re-score 51, average 55 |
+| Who Invited You doo-wop B | cf893799-b8a8-4f7a-9334-5d7c1c1f2218 | 8 7 8 7 7 8 7 8 | 60 | re-score 49, average 54.5 |
+| Deset big sub A | d71dfd9c-f54e-4365-b587-62f0ad91c193 | 8 8 7 7 7 6 8 8 | 59 | |
+| Deset big sub B | 84ef0056-6056-44df-8fac-e8611a906446 | 8 7 7 7 6 5 8 7 | 55 | reggaeton lean |
+| Who Invited You heavy A | 5bd735a7-1876-4aa5-b1ab-2a5f21d5f5eb | 8 7 8 7 7 6 8 8 | 59 | |
+| Who Invited You heavy B | d2cc01c2-aaff-4931-a7c6-5c79095caa87 | 8 7 8 8 7 6 8 8 | 60 | re-scores 45 58, average 54.3 |
+| Who Invited You clarinet A | 05b9d157-7aed-4169-a359-841aa023a36b | 7 4 8 6 6 7 6 5 | 49 | |
+| Who Invited You clarinet B | 22bbf461-5a0b-4b5f-965e-6141ea7d7e99 | 8 6 8 7 5 7 8 8 | 57 | |
+| **Who Invited You DOORMAN A** | a2c29e93-75eb-42af-9810-66609b635f24 | 8 7 8 7 7 5 8 8 | 58 | re-scores 63 61, average 60.7. First HOOK 9. 2:13, 128 BPM |
+| Who Invited You DOORMAN B | 3d9f9235-9941-4ffd-9af6-2414f1da918c | 8 7 9 7 8 6 8 7 | 60 | re-score 56, average 58. Hook 9 once |
+| Who Invited You tuba A | ce3d5590-6aae-4a8f-bfeb-f693831c92e9 | 7 8 6 5 7 7 7 7 | 54 | |
+| Who Invited You tuba B | 4dd4dd9f-25c2-4f3d-b95c-ba3b633eb591 | 6 4 7 6 4 7 5 5 | 44 | re-score 53 |
+
+TOP 3 by average: Deset BRASS A 62.3 (3 goes), Who Invited You DOORMAN A 60.7 (3), Can't Sit Down + sung hook A 60.5 (only 2).
+Gaps are smaller than the checker's noise. Nothing reached 9/10 overall; best single overall was 8.
+Lessons: the "Excuse me, sir... who invited you?" line got picked out as the best bit in nearly every version and gave the only two hook 9s of the night.
+A line people can act out or film beats a clever sound. Bass weight needs asking for; real folk instruments thinned the mix.
